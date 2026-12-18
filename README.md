@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./GitStore-logo.svg" width="120" alt="GitStore">
+  <img src="./GitStore-logo.png" width="120" alt="GitStore">
 </p>
 
 # GitStore
