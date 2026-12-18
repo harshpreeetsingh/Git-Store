@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">GitStore logo</title><desc id="desc">A GitHub-style cat emerging from an open software store box</desc>
+<rect width="512" height="512" rx="72" fill="#10141c"/><path fill="#f7f8fa" d="M103 160 155 74h202l52 86v35H103z"/><path fill="#10141c" d="m155 74 31 0-22 121h-42zm101 0h31l9 121h-40zm101 0h-31l22 121h40z"/><path fill="#f7f8fa" d="M103 184h306v230H103z"/><path fill="#10141c" d="M197 216 170 184h51l35 23 35-23h51l-27 32c13 18 20 40 20 66 0 49-31 80-79 80s-79-31-79-80c0-26 7-48 20-66zm-55 72-26 16 28 15 20-12zm228 0 26 16-28 15-20-12z"/><path fill="#10141c" d="M205 362h102v52H205z"/><path fill="#f7f8fa" d="m103 414 153 0-48 35H103zm306 0H256l48 35h105z"/><path fill="#10141c" d="M103 449h153v-35h-62zm306 0H256v-35h62z"/><path fill="none" stroke="#f7f8fa" stroke-width="15" stroke-linecap="round" d="M196 365c-37 22-65 5-69-18-3-18-16-25-28-23"/>
+</svg>
+
