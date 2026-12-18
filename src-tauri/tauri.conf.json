@@ -1,5 +1,5 @@
 {
- "productName":"GitStore","version":"1.0.0","identifier":"app.gitstore.preview",
+ "productName":"GitStore","version":"1.0.1","identifier":"app.gitstore.preview",
  "build":{"beforeDevCommand":"npm run dev","devUrl":"http://localhost:1420","beforeBuildCommand":"npm run build","frontendDist":"../dist"},
  "app":{"windows":[{"title":"GitStore","width":1210,"height":810,"minWidth":820,"minHeight":560}]},
  "bundle":{"active":false}

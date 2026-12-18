@@ -4,6 +4,7 @@ s=s.replace(/\[STAThread\] static void Main.*\n/,`[STAThread] static void Main()
  var a=new GitStore();
  a.Test();
 }
+static Task CheckLatest(){return Task.FromResult(0);} static Task InstallSelf(){return Task.FromResult(0);}
 bool yes=true,fail=false;
 List<string> calls=new List<string>();string last="";
 void Assert(bool ok){if(!ok)throw new Exception(last+" "+String.Join(",",calls));}

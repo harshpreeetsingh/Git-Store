@@ -11,8 +11,8 @@ using System.Web.Script.Serialization;
 using Microsoft.Web.WebView2.WinForms;
 using Microsoft.Web.WebView2.Core;
 
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")][assembly: System.Reflection.AssemblyInformationalVersion("1.00.00")]
-class GitStore:Form {
+[assembly: System.Reflection.AssemblyVersion("1.0.1.0")][assembly: System.Reflection.AssemblyInformationalVersion("1.00.01")]
+partial class GitStore:Form {
  readonly WebView2 view=new WebView2();
  readonly JavaScriptSerializer json=new JavaScriptSerializer();
  readonly HashSet<string> allowed;
@@ -20,11 +20,11 @@ class GitStore:Form {
  bool busy,ready;
  string path;
  readonly string winget=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),@"Microsoft\WindowsApps\winget.exe");
- [STAThread] static void Main(){Application.EnableVisualStyles(); Application.Run(new GitStore());}
+ [STAThread] static void Main(){if(OpenCurrent())return;Application.EnableVisualStyles(); Application.Run(new GitStore());}
  GitStore(){
  using(var reader=new StreamReader(typeof(GitStore).Assembly.GetManifestResourceStream("packages.json")))
  allowed=new HashSet<string>(json.Deserialize<Dictionary<string,string>>(reader.ReadToEnd()).Values);
- Text="GitStore 1.00.00";Width=1240;Height=850;StartPosition=FormStartPosition.CenterScreen;
+ Text="GitStore 1.00.01";Width=1240;Height=850;StartPosition=FormStartPosition.CenterScreen;
  BackColor=System.Drawing.Color.FromArgb(13,17,23);
  view.Dock=DockStyle.Fill;Controls.Add(view);
  FormClosing+=(s,e)=>{if(busy&&e.CloseReason==CloseReason.UserClosing&&changing){e.Cancel=true;MessageBox.Show(this,"Wait for the current package operation to finish.","GitStore");}};
@@ -116,6 +116,8 @@ class GitStore:Form {
  if(e.Source!=path||view.CoreWebView2.Source!=path)return;
  string request;try{request=e.TryGetWebMessageAsString();}catch{return;}
  if(String.IsNullOrEmpty(request)||request.Length>160)return;
+ if(request=="self-check"){await CheckLatest();return;}
+ if(request=="self-install"){await InstallSelf();return;}
  if(busy){Send("WinGet is busy. Please wait…",true);return;}
  busy=true;
  string result="";

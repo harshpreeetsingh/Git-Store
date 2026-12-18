@@ -11,13 +11,15 @@ const categories=['All',...new Set(apps.map(a=>a[2]).filter(c=>!["Library","Fram
 
 import ids from './winget.json'
 type Library={type:'library',state:Record<string,[string,string]>,ready:boolean,working:boolean,message:string,stage?:string,percent?:number|null}
-type Listener=(event:MessageEvent<Library>)=>void
+type SelfState={type:'self',current:string,available:string,status:string,checking:boolean}
+type Listener=(event:MessageEvent<Library|SelfState>)=>void
 const bridge=(window as any).chrome?.webview as undefined|{postMessage:(s:string)=>void,addEventListener:(t:string,f:Listener)=>void,removeEventListener:(t:string,f:Listener)=>void}
 const packages=new Map(Object.entries(ids).map(([repo,id])=>[repo.toLowerCase(),id]))
 const idOf=(a:Entry)=>packages.get(a[1].toLowerCase())||''
 const managed=apps.filter(a=>idOf(a))
 function App(){
  const [page,setPage]=useState(0), [query,search]=useState(''), [cat,filter]=useState('All')
+ const [self,setSelf]=useState<SelfState>()
  const [library,setLibrary]=useState<Library>({type:'library',state:{},ready:false,working:!!bridge,message:''})
  const {state,working,ready,message}=library
  function request(command:string){
@@ -27,10 +29,12 @@ function App(){
  }
  useEffect(()=>{
   if(!bridge)return
-  const receive:Listener=e=>{if(e.data?.type==='library')setLibrary(e.data)}
+  const receive:Listener=e=>{if(e.data?.type==='library')setLibrary(e.data);else if(e.data?.type==='self')setSelf(e.data)}
   bridge.addEventListener('message',receive)
   bridge.postMessage('scan')
-  return ()=>bridge.removeEventListener('message',receive)
+  const check=()=>bridge.postMessage('self-check')
+  check();const tick=setInterval(check,21600000)
+  return ()=>{clearInterval(tick);bridge.removeEventListener('message',receive)}
  },[])
  const input=useRef<HTMLInputElement>(null)
  useEffect(()=>{
@@ -70,10 +74,11 @@ function App(){
  {[0,1,2,5,6,7,8,9,10,3,4].map(i=>{const p=pages[i];const Icon=icons[i];return <div key={p}>
  {i===10&&<small>Development</small>}{i===5&&<small>Platforms</small>}{i===3&&<small>Library</small>}
  <button aria-current={(!q||platform||page===1||page===2)&&page===i?'page':undefined} onClick={()=>go(i)}><Icon size={18}/>{i===10?<span className="devTitle">{p}</span>:p}{i===4&&updates.length>0&&<b>{updates.length}</b>}</button></div>})}
- <footer>{bridge&&<button disabled={working} onClick={()=>request('scan')}><RotateCcw size={16}/>{working?'Working…':'Refresh library'}</button>}</footer></aside>
+ <footer>{bridge&&self&&<div className="self"><p title={self.status}>GitStore {self.current}</p><button disabled={working||self.checking} title={self.status} onClick={()=>bridge.postMessage("self-check")}>{self.checking?"Checking…":self.status.startsWith("Check failed")?"Retry update check":"Check for updates"}</button></div>}{bridge&&<button disabled={working} onClick={()=>request('scan')}><RotateCcw size={16}/>{working?'Working…':'Refresh library'}</button>}</footer></aside>
  <main><header><label><Search size={18}/><input ref={input} placeholder={(platform||page===1||page===2)?"Search "+pages[page]+"…":"Search apps, repositories…"} aria-label={(platform||page===1||page===2)?"Search "+pages[page]:"Search all apps"} value={query} onChange={e=>{search(e.target.value);if(!developer)filter('All')}} onKeyDown={e=>{if(e.key==='Escape')search('')}}/>{query?<button aria-label="Clear search" onClick={()=>search('')}><X size={16}/></button>:<kbd>Ctrl K</kbd>}</label><span className="demo">{bridge?(working?'Working…':ready?'WinGet · '+installed.length+' installed':'WinGet unavailable'):'Preview · Open GitStore.exe to install'}</span></header>
- <article><div className="heading"><h1>{q&&!platform&&page!==1&&page!==2?'Search results':pages[page]}</h1>
+ <article>{bridge&&self?.available&&<div className="heading offer"><strong>GitStore {self.available} available</strong><button className="primary" disabled={working||self.checking} onClick={()=>bridge.postMessage("self-install")}>Update &amp; restart</button></div>}<div className="heading"><h1>{q&&!platform&&page!==1&&page!==2?'Search results':pages[page]}</h1>
  {!q&&page===4&&updates.length>0&&<button className="primary" disabled={working||!ready} onClick={()=>request("update-all")}>Update All ({updates.length})</button>}</div>
+ {page===4&&self&&<p>GitStore {self.current} · {self.status}</p>}
  {(page===3||page===4)&&<p>{bridge?'Showing supported GitStore apps detected by WinGet.':'Open GitStore.exe to manage your Windows apps.'}</p>}
  {(page<3||platform||q)?<nav>{(developer?["All","Libraries","Frameworks"]:platform?categories.filter(c=>c==="All"||source.some(a=>a[2]===c)):categories).map(c=><button key={c} aria-pressed={cat===c} onClick={()=>filter(c)}>{c}</button>)}</nav>:null}
  {home&&<>

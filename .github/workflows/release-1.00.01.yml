@@ -1,0 +1,21 @@
+name: Publish GitStore 1.00.01
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-1.00.01.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'harshpreeetsingh/Git-Store' && github.event.before == '3dd5e0534285018e5b57f88a4591bf4d0edec9d8'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify and publish Windows ZIP
+        run: |
+          file=GitStore-1.00.01-Windows-x64.zip
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GH_REPO/$GITHUB_SHA/release/$file" -o "$file"
+          echo "8377c3ded8b16a5d4b06940943893d68830eed3c177ddd1c4e25443178cc9c9b  $file" | sha256sum -c -
+          gh release create 1.00.01 "$file" --target "$GITHUB_SHA" --title 'GitStore 1.00.01' --notes 'GitStore now checks for updates and lets you install them in the app. If you’re on 1.00.00, download and extract this ZIP once.'
