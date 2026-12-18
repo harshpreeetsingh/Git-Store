@@ -1,0 +1,330 @@
+{
+  "microsoft/PowerToys": {
+    "os": "W",
+    "category": "Utilities"
+  },
+  "microsoft/terminal": {
+    "os": "W",
+    "category": "Development"
+  },
+  "files-community/Files": {
+    "os": "W",
+    "category": "Utilities"
+  },
+  "pbatard/rufus": {
+    "os": "W",
+    "category": "Utilities"
+  },
+  "microsoft/calculator": {
+    "os": "W",
+    "category": "Utilities"
+  },
+  "notepad-plus-plus/notepad-plus-plus": {
+    "os": "W",
+    "category": "Development"
+  },
+  "Devolutions/UniGetUI": {
+    "os": "W",
+    "category": "Utilities"
+  },
+  "BCUninstaller/Bulk-Crap-Uninstaller": {
+    "os": "W",
+    "category": "Utilities"
+  },
+  "TranslucentTB/TranslucentTB": {
+    "os": "W",
+    "category": "Utilities"
+  },
+  "winsiderss/systeminformer": {
+    "os": "W",
+    "category": "Utilities"
+  },
+  "Flow-Launcher/Flow.Launcher": {
+    "os": "W",
+    "category": "Utilities"
+  },
+  "File-New-Project/EarTrumpet": {
+    "os": "W",
+    "category": "Media"
+  },
+  "mRemoteNG/mRemoteNG": {
+    "os": "W",
+    "category": "Internet"
+  },
+  "xanderfrangos/twinkle-tray": {
+    "os": "W",
+    "category": "Utilities"
+  },
+  "WinMerge/winmerge": {
+    "os": "W",
+    "category": "Development"
+  },
+  "HeidiSQL/HeidiSQL": {
+    "os": "W",
+    "category": "Development"
+  },
+  "windirstat/windirstat": {
+    "os": "W",
+    "category": "Utilities"
+  },
+  "alacritty/alacritty": {
+    "os": "WM",
+    "category": "Development"
+  },
+  "bleachbit/bleachbit": {
+    "os": "WL",
+    "category": "Utilities"
+  },
+  "marktext/marktext": {
+    "os": "WML",
+    "category": "Productivity"
+  },
+  "agalwood/Motrix": {
+    "os": "WML",
+    "category": "Internet"
+  },
+  "WerWolv/ImHex": {
+    "os": "WML",
+    "category": "Development"
+  },
+  "FreeCAD/FreeCAD": {
+    "os": "WML",
+    "category": "Design"
+  },
+  "DevToys-app/DevToys": {
+    "os": "WML",
+    "category": "Development"
+  },
+  "keepassxreboot/keepassxc": {
+    "os": "WML",
+    "category": "Security"
+  },
+  "GopeedLab/gopeed": {
+    "os": "WML",
+    "category": "Internet"
+  },
+  "super-productivity/super-productivity": {
+    "os": "WML",
+    "category": "Productivity"
+  },
+  "wavetermdev/waveterm": {
+    "os": "WML",
+    "category": "Development"
+  },
+  "Foundry376/Mailspring": {
+    "os": "WML",
+    "category": "Internet"
+  },
+  "OpenRCT2/OpenRCT2": {
+    "os": "WML",
+    "category": "Games"
+  },
+  "Zettlr/Zettlr": {
+    "os": "WML",
+    "category": "Productivity"
+  },
+  "openscad/openscad": {
+    "os": "WML",
+    "category": "Design"
+  },
+  "mumble-voip/mumble": {
+    "os": "WML",
+    "category": "Internet"
+  },
+  "mixxxdj/mixxx": {
+    "os": "WML",
+    "category": "Media"
+  },
+  "hovancik/stretchly": {
+    "os": "WML",
+    "category": "Utilities"
+  },
+  "cyanfish/naps2": {
+    "os": "WML",
+    "category": "Productivity"
+  },
+  "Heroic-Games-Launcher/HeroicGamesLauncher": {
+    "os": "WML",
+    "category": "Games"
+  },
+  "PrismLauncher/PrismLauncher": {
+    "os": "WML",
+    "category": "Games"
+  },
+  "xbmc/xbmc": {
+    "os": "WMLA",
+    "category": "Media"
+  },
+  "Anuken/Mindustry": {
+    "os": "WMLA",
+    "category": "Games"
+  },
+  "yairm210/Unciv": {
+    "os": "WMLA",
+    "category": "Games"
+  },
+  "rustdesk/rustdesk": {
+    "os": "WMLAI",
+    "category": "Internet"
+  },
+  "brave/brave-browser": {
+    "os": "WMLAI",
+    "category": "Internet"
+  },
+  "laurent22/joplin": {
+    "os": "WMLAI",
+    "category": "Productivity"
+  },
+  "ente/ente": {
+    "os": "WMLAI",
+    "category": "Media"
+  },
+  "mullvad/mullvadvpn-app": {
+    "os": "WMLAI",
+    "category": "Security"
+  },
+  "OutlineFoundation/outline-apps": {
+    "os": "WMLAI",
+    "category": "Internet"
+  },
+  "iina/iina": {
+    "os": "M",
+    "category": "Media"
+  },
+  "exelban/stats": {
+    "os": "M",
+    "category": "Utilities"
+  },
+  "MonitorControl/MonitorControl": {
+    "os": "M",
+    "category": "Utilities"
+  },
+  "waydabber/BetterDisplay": {
+    "os": "M",
+    "category": "Utilities"
+  },
+  "pqrs-org/Karabiner-Elements": {
+    "os": "M",
+    "category": "Utilities"
+  },
+  "p0deje/Maccy": {
+    "os": "M",
+    "category": "Utilities"
+  },
+  "OpenEmu/OpenEmu": {
+    "os": "M",
+    "category": "Games"
+  },
+  "lwouis/alt-tab-macos": {
+    "os": "M",
+    "category": "Utilities"
+  },
+  "Hammerspoon/hammerspoon": {
+    "os": "M",
+    "category": "Utilities"
+  },
+  "ianyh/Amethyst": {
+    "os": "M",
+    "category": "Utilities"
+  },
+  "textmate/textmate": {
+    "os": "M",
+    "category": "Development"
+  },
+  "coteditor/CotEditor": {
+    "os": "M",
+    "category": "Development"
+  },
+  "utmapp/UTM": {
+    "os": "MI",
+    "category": "Utilities"
+  },
+  "Ranchero-Software/NetNewsWire": {
+    "os": "MI",
+    "category": "Productivity"
+  },
+  "glushchenko/fsnotes": {
+    "os": "MI",
+    "category": "Productivity"
+  },
+  "termux/termux-app": {
+    "os": "A",
+    "category": "Development"
+  },
+  "2dust/v2rayNG": {
+    "os": "A",
+    "category": "Internet"
+  },
+  "TeamNewPipe/NewPipe": {
+    "os": "A",
+    "category": "Media"
+  },
+  "JunkFood02/Seal": {
+    "os": "A",
+    "category": "Media"
+  },
+  "ImranR98/Obtainium": {
+    "os": "A",
+    "category": "Utilities"
+  },
+  "T8RIN/ImageToolbox": {
+    "os": "A",
+    "category": "Design"
+  },
+  "thunderbird/thunderbird-android": {
+    "os": "A",
+    "category": "Internet"
+  },
+  "LawnchairLauncher/lawnchair": {
+    "os": "A",
+    "category": "Utilities"
+  },
+  "beemdevelopment/Aegis": {
+    "os": "A",
+    "category": "Security"
+  },
+  "libre-tube/LibreTube": {
+    "os": "A",
+    "category": "Media"
+  },
+  "ankidroid/Anki-Android": {
+    "os": "A",
+    "category": "Productivity"
+  },
+  "iSoron/uhabits": {
+    "os": "A",
+    "category": "Productivity"
+  },
+  "organicmaps/organicmaps": {
+    "os": "AI",
+    "category": "Travel"
+  },
+  "00-Evan/shattered-pixel-dungeon": {
+    "os": "AI",
+    "category": "Games"
+  },
+  "ish-app/ish": {
+    "os": "I",
+    "category": "Development"
+  },
+  "Finb/Bark": {
+    "os": "I",
+    "category": "Utilities"
+  },
+  "samuelclay/NewsBlur": {
+    "os": "I",
+    "category": "Productivity"
+  },
+  "Dimillian/IceCubesApp": {
+    "os": "I",
+    "category": "Internet"
+  },
+  "blinksh/blink": {
+    "os": "I",
+    "category": "Development"
+  },
+  "Provenance-Emu/Provenance": {
+    "os": "I",
+    "category": "Games"
+  }
+}
