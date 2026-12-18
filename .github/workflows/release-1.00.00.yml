@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   publish:
-    if: github.repository == 'harshpreeetsingh/Git-Store' && github.event.before == '8ea449bf44a4e5aed667d377aaa83170494ee2ba'
+    if: github.repository == 'harshpreeetsingh/Git-Store' && github.event.before == '2abbd98557e264797d3dcd6b827ded10b6498fb6'
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -16,6 +16,6 @@ jobs:
       - name: Publish verified Windows ZIP
         run: |
           file=GitStore-1.00.00-Windows-x64.zip
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/release/$file?ref=8ea449bf44a4e5aed667d377aaa83170494ee2ba" > "$file"
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GH_REPO/8ea449bf44a4e5aed667d377aaa83170494ee2ba/release/$file" -o "$file"
           echo "4856b7bee6110ef3351369f683fc8f30a6c3e6878ee7a231a9f7e150f57860fe  $file" | sha256sum -c -
           gh release create 1.00.00 "$file" --target 8ea449bf44a4e5aed667d377aaa83170494ee2ba --title 'GitStore 1.00.00' --notes 'Windows x64. Extract the ZIP and open GitStore.exe.'
