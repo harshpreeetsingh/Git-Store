@@ -10,6 +10,12 @@ A Windows app store for discovering open-source software and managing apps with 
 
 GitStore helps you find useful GitHub projects, then install, update, or uninstall supported Windows apps directly from one place.
 
+![Example showing how to find PowerToys on Windows](.github/demo.svg)
+
+Open GitStore.exe and press **Ctrl + K**. Search for **PowerToys** and check the repository against [microsoft/PowerToys](https://github.com/microsoft/PowerToys). The mapped package is Microsoft.PowerToys. You can stop here without installing anything.
+
+[Project banner](.github/banner.png) · [Portfolio](https://harshpreeetsingh.github.io/Fieldwork/portfolio.html)
+
 ## Features
 
 - Browse popular open-source apps
