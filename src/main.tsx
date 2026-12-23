@@ -4,6 +4,15 @@ import {Blocks,Monitor,Laptop,Terminal,Smartphone,Tablet,Zap,House,ChartNoAxesCo
 import {developerDate,charts,platformDate,top,featured,date,apps,weekly,type Entry} from './catalog'
 import './style.css'
 
+// Match the native WebView allowlist for catalog links in browser builds.
+function catalogLink(raw?:string){
+ if(!raw)return
+ try{
+  const url=new URL(raw)
+  if(url.protocol==='https:'&&!url.port&&!url.username&&!url.password&&
+     ['github.com','apps.apple.com','f-droid.org','formulae.brew.sh'].includes(url.hostname))return url.href
+ }catch{}
+}
 const systems=['Windows','Mac','Linux','Android','iOS']
 const pages=['Home','Top 500','Top 200 Weekly','Installed','Updates',...systems.map(x=>'Top 200 '+x),'Top 200 Libraries & Frameworks']
 const icons=[House,ChartNoAxesColumn,TrendingUp,PackageCheck,RefreshCw,Monitor,Laptop,Terminal,Smartphone,Tablet,Blocks]
@@ -66,7 +75,8 @@ function App(){
    const label=!ready?(working?'Checking…':'Retry'):upgrade?'Update':current?'Installed':'Install'
    return <button className="action" disabled={working||label==='Installed'} title={id+(upgrade?' → '+upgrade:'')} aria-label={label+' '+a[0]} onClick={()=>request(!ready?'scan':(upgrade?'update ':'install ')+id)}>{label==='Installed'&&<Check size={14}/>}{label}</button>
   }
-  if(a[9])return <button className="action" title={a[9]} onClick={()=>window.open(a[9],"_blank","noopener,noreferrer")}>{a[10]==='iOS'?'App Store':a[10]==='Android'?'F-Droid':a[10]==='Mac'?'Homebrew':'Releases'}</button>
+  const url=catalogLink(a[9])
+  if(url)return <button className="action" title={url} onClick={()=>window.open(url,"_blank","noopener,noreferrer")}>{a[10]==='iOS'?'App Store':a[10]==='Android'?'F-Droid':a[10]==='Mac'?'Homebrew':'Releases'}</button>
   return <button className="action" onClick={()=>window.open("https://github.com/"+a[1],"_blank","noopener,noreferrer")}>GitHub</button>
  }
  return <>
