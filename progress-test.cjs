@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict')
 ;(async()=>{
- const b=await chromium.launch({channel:'msedge'});try{
+ const b=await chromium.launch({channel:process.env.TEST_BROWSER || 'msedge'});try{
  const p=await b.newPage()
  await p.addInitScript(()=>{window.chrome.webview={addEventListener:(_,fn)=>window.notify=fn,postMessage:()=>{},removeEventListener:()=>{}}})
  await p.goto(require('url').pathToFileURL(require('path').resolve('dist/index.html')).href)
