@@ -1,6 +1,6 @@
 const {chromium}=require("playwright"),assert=require('node:assert/strict');
 (async()=>{
-const b=await chromium.launch({channel:"msedge"});try{
+const b=await chromium.launch({channel:process.env.TEST_BROWSER || "msedge"});try{
 let p=await b.newPage();await p.goto(require("url").pathToFileURL(require("path").resolve("dist/index.html")).href);
 for(let w of [1280,820,390]){
 await p.setViewportSize({width:w,height:800})
@@ -11,6 +11,14 @@ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),na
 assert.match(await p.locator('.row a').first().getAttribute('href'),/^https:\/\/github.com\//)
 }}
 await p.getByRole("button",{name:"Home",exact:true}).click();await p.locator('input').fill("microsoft/PowerToys");assert.equal(await p.locator('.row').count(),1)
+for(const shortcut of ['Control+k','Meta+k']){
+ await p.locator('input').evaluate(el=>el.blur())
+ await p.keyboard.press(shortcut)
+ assert(await p.locator('input').evaluate(el=>document.activeElement===el && el.selectionStart===0 && el.selectionEnd===el.value.length))
+}
+await p.keyboard.press('Escape')
+assert.equal(await p.locator('input').inputValue(),'')
+assert.equal(await p.locator('.row').count(),5)
 await p.getByText('Top 200 Libraries & Frameworks',{exact:true}).first().click()
 for(const [label,tag] of [['Libraries','library'],['Frameworks','framework']]){
  await p.getByRole('button',{name:label,exact:true}).click()
