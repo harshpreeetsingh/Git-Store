@@ -37,6 +37,10 @@ assert.equal(await p.locator('.row').count(),['Top 500','Top 200 Weekly'].includ
 const lists=require('./src/platform-apps.json')
 for(const [idx,os] of ['Windows','Mac','Linux','Android','iOS'].entries()){
  await p.getByRole('button',{name:'Top 200 '+os,exact:true}).click()
+ const links = await p.locator('.row a:first-of-type').evaluateAll(
+   els => els.map(el => new URL(el.href).pathname.slice(1).toLowerCase())
+ )
+ assert.deepEqual(links, lists[idx].map(r => r.repo.toLowerCase()), os)
  assert.deepEqual(await p.locator('.row .action').evaluateAll(els=>els.map(el=>el.title)),lists[idx].map(r=>r.url))
 }
 console.log('Passed')
