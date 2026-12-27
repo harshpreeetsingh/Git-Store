@@ -29,7 +29,7 @@ jobs:
           ./build-windows.ps1 -RuntimeDirectory runtime
           if ((Get-Item runtime/GitStore.exe).VersionInfo.ProductVersion -ne '1.00.00') {throw "Unexpected version"}
           Compress-Archive -Path runtime/* -DestinationPath out/GitStore-1.00.00-Windows-x64.zip
-          & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /target:winexe /win32icon:src-tauri/icons/icon.ico /platform:x64 /out:out/GitStore-1.00.00-Windows-x64.exe /resource:out/GitStore-1.00.00-Windows-x64.zip,payload.zip /r:System.IO.Compression.dll packaging/Launcher.cs
+          & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /target:winexe /win32icon:src-tauri\icons\icon.ico /platform:x64 /out:out\GitStore-1.00.00-Windows-x64.exe /resource:out\GitStore-1.00.00-Windows-x64.zip,payload.zip /r:System.IO.Compression.dll ".\packaging\Launcher.cs"
           if ($LASTEXITCODE) {throw "Launcher build failed"}
       - if: runner.os == 'Linux'
         run: npm run build && bash packaging/linux/build.sh
