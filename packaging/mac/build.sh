@@ -3,7 +3,7 @@ root="$PWD/../mac-build"
 app="$root/disk/GitStore.app/Contents"
 mkdir -p "$app/MacOS" "$app/Resources" "$root/icon.iconset" ../published
 for arch in arm64 x86_64; do
- swiftc -O -target "${arch}-apple-macosx12.0" packaging/mac/main.swift -o "$root/$arch"
+ swiftc -O -target "${arch}-apple-macosx13.0" packaging/mac/main.swift -o "$root/$arch"
 done
 lipo -create "$root/arm64" "$root/x86_64" -output "$app/MacOS/GitStore"
 for size in 16 32 128 256 512;do
@@ -25,7 +25,7 @@ cat > "$app/Info.plist" <<'PLIST'
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleShortVersionString</key><string>1.00.00</string>
 <key>CFBundleVersion</key><string>1</string>
-<key>LSMinimumSystemVersion</key><string>12.0</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST

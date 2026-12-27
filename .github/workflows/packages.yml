@@ -24,8 +24,7 @@ jobs:
       - if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          Expand-Archive release/GitStore-1.00.01-Windows-x64.zip runtime
-          Remove-Item runtime/GitStore.exe,runtime/GitStore.html
+          Expand-Archive packaging/WebView2-x64.zip runtime
           ./build-windows.ps1 -RuntimeDirectory runtime
           if ((Get-Item runtime/GitStore.exe).VersionInfo.ProductVersion -ne '1.00.00') {throw "Unexpected version"}
           Compress-Archive -Path runtime/* -DestinationPath out/GitStore-1.00.00-Windows-x64.zip

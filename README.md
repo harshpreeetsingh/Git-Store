@@ -4,13 +4,11 @@
 
 # GitStore
 
-A Windows app store for discovering open-source software and managing apps with WinGet.
+Discover open-source apps, explore GitHub projects and browse Windows installer download charts.
 
-[![Download GitStore for Windows](https://img.shields.io/badge/Download_GitStore_for_Windows-176B47?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/harshpreeetsingh/Git-Store/releases/download/1.00.01/GitStore-1.00.01-Windows-x64.zip)
+**[Download GitStore](https://harshpreeetsingh.github.io/Git-Store/#downloads)** · [Open the web app](https://harshpreeetsingh.github.io/Git-Store/app/) · [Release files and checksums](https://github.com/harshpreeetsingh/Git-Store/releases/latest)
 
-GitStore helps you find useful GitHub projects, then install, update, or uninstall supported Windows apps directly from one place.
-
-![Example showing how to find PowerToys on Windows](.github/demo.svg)
+![The GitStore catalog](docs/store.png)
 
 Open GitStore.exe and press **Ctrl + K**. Search for **PowerToys** and check the repository against [microsoft/PowerToys](https://github.com/microsoft/PowerToys). The mapped package is Microsoft.PowerToys. You can stop here without installing anything.
 
@@ -26,6 +24,17 @@ Open GitStore.exe and press **Ctrl + K**. Search for **PowerToys** and check the
 
 ## Install
 
-Download the ZIP, extract it, and open `GitStore.exe`. Keep the extracted files together.
+- **Windows 10/11 x64** — Run the standalone EXE or extract the ZIP into a new folder and open GitStore.exe. Requires WebView2 and WinGet. The build is unsigned.
+- **macOS 13+** — Open the universal DMG and drag GitStore to Applications. Ad-hoc signed and unnotarized. macOS may block it.
+- **Debian and Ubuntu** — Install the DEB through your package manager with GTK 3 and WebKitGTK 4.1.
+- **Android 8+** — Open the signed APK on your device.
+- **iPhone and iPad** — Open the web app in Safari and use Share → Add to Home Screen.
+- **Web** — Browse online or save the standalone HTML catalog from Releases.
 
-Windows 10/11 with WebView2 and WinGet is required. This build is unsigned.
+Direct package management is available on Windows. Other platforms provide catalog browsing and links to publishers. Weekly and monthly rankings reflect tracked GitHub installer downloads. Coverage is partial until daily baselines accumulate.
+
+If you used GitStore before the cross-platform launch, install the new 1.00.00 manually in a new folder because the version number was reset.
+
+## Build
+
+Run `npm ci` followed by `npm run build` and `node packaging/web.mjs` to refresh the web app. The packages workflow builds the Windows EXE, Windows ZIP, Linux DEB and signed Android APK. On macOS, run `bash packaging/mac/build.sh` after the web build to create the universal DMG.
