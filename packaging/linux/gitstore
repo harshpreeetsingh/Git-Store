@@ -1,0 +1,27 @@
+#!/usr/bin/python3
+import gi, pathlib, urllib.parse
+gi.require_version('Gtk','3.0')
+gi.require_version('WebKit2','4.1')
+from gi.repository import Gtk, WebKit2, Gio
+page=pathlib.Path('/usr/share/gitstore/index.html').as_uri()
+def policy(view,decision,kind):
+    if kind not in (WebKit2.PolicyDecisionType.NAVIGATION_ACTION,WebKit2.PolicyDecisionType.NEW_WINDOW_ACTION):
+        return False
+    uri=decision.get_navigation_action().get_request().get_uri()
+    if uri==page:
+        return False
+    decision.ignore()
+    url=urllib.parse.urlsplit(uri)
+    if url.scheme=='https' and url.netloc in ['github.com','apps.apple.com','formulae.brew.sh','f-droid.org']:
+        Gio.AppInfo.launch_default_for_uri(uri,None)
+    return True
+window=Gtk.Window(title='GitStore')
+window.set_default_size(1200,810)
+window.set_icon_name('gitstore')
+web=WebKit2.WebView()
+web.connect('decide-policy',policy)
+window.add(web)
+window.connect('destroy',Gtk.main_quit)
+web.load_uri(page)
+window.show_all()
+Gtk.main()
