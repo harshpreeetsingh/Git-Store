@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 /* GitHub Primer default dark and light, @primer/primitives 11.10.1 */
-:root{--green:#238636;--green-hover:#29903b;--control:#212830;font:14px "Segoe UI",system-ui,sans-serif;color-scheme:dark;--bg:#010409;--side:#151b23;--panel:#151b23;--line:#3d444d;--text:#f0f6fc;--muted:#9198a1;--accent:#4493f8;--tint:#388bfd1a;--hover:#262c36;--rail:232px}
+:root{--green:#238636;--green-hover:#29903b;--control:#212830;font:14px "Segoe UI",system-ui,sans-serif;color-scheme:dark;--bg:#010409;--side:#0d1117;--panel:#151b23;--line:#3d444d;--text:#f0f6fc;--muted:#9198a1;--accent:#4493f8;--tint:#388bfd1a;--hover:#262c36;--rail:232px}
 :root[data-theme=light]{--green:#1f883d;--green-hover:#1c8139;--control:#f6f8fa;color-scheme:light;--bg:#ffffff;--side:#f6f8fa;--panel:#fff;--line:#d1d9e0;--text:#1f2328;--muted:#59636e;--accent:#0969da;--tint:#ddf4ff;--hover:#eff2f5}
 body{background:var(--bg)!important;color:var(--text)}
 button,input{background:none;color:inherit;font:inherit;border:0;min-width:0}
@@ -13,7 +13,7 @@ a:hover{color:var(--accent);text-decoration:underline}
 svg{flex-shrink:0}
 h1,h2,h3,h4,p{margin:0}
 p,.count,.demo,.summary span,.row>span{color:var(--muted);line-height:1.55;font-size:13px}
-aside{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--side);border-right:1px solid var(--line);padding:0 15px 18px;overflow:auto;display:flex;flex-direction:column}
+aside{position:fixed;inset:68px auto 0 0;width:var(--rail);background:var(--side);border-right:1px solid var(--line);padding:0 15px 18px;overflow:auto;display:flex;flex-direction:column}
 strong{font-size:21px;letter-spacing:-.7px;padding:21px 10px 9px}
 .brand{width:44px;height:44px;border-radius:10px;flex:none}
 small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:700}
@@ -41,7 +41,8 @@ nav button{font-size:12px;border-radius:18px;border:1px solid var(--line);paddin
 .hero{border-radius:20px;position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);background:linear-gradient(110deg,var(--panel) 40%,var(--tint));color:var(--text)}
 .chip{position:absolute;right:0;top:0;height:100%;width:55%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 23%)}
 .feature{padding:32px 4%;width:58%}
-.feature small{color:var(--accent);gap:6px}
+.feature small{color:var(--accent);gap:9px;font-size:clamp(15px,1.5vw,19px);line-height:1.3;font-weight:800;letter-spacing:1.25px}
+.feature small svg{width:1.15em;height:1.15em;flex:none}
 h2{letter-spacing:-1.5px;font-size:clamp(29px,3.4vw,46px);line-height:1.1;margin:13px 0 9px}
 .feature p{color:var(--muted);font-size:15px}
 .controls{margin-top:24px}
@@ -56,15 +57,15 @@ h2{letter-spacing:-1.5px;font-size:clamp(29px,3.4vw,46px);line-height:1.1;margin
 .card:hover{border-color:var(--muted)}
 .card p{margin:14px 0 18px}
 .card .controls{justify-content:space-between;margin-top:auto}
-.card .controls button:last-child{color:var(--muted);padding:7px}
+.card .controls>button:last-child{color:var(--muted);padding:7px}
 .mark{padding:0;justify-content:center;width:44px;height:44px;border-radius:12px;flex:none}
 [data-theme=light] .mark svg{filter:brightness(.67)}
 h4{font-size:15px;letter-spacing:-.24px}
 h4 button{padding:0;text-align:left;font-weight:650}
 h4 button:hover:enabled{background:none;color:var(--accent)}
 .action,.primary{background:var(--control);border:1px solid var(--line);color:var(--text);font-size:12px;justify-content:center;gap:7px;padding:9px 14px}
-.hero .action,.primary,.heading .primary{background:var(--green);color:white;border-color:transparent}
-.hero .action:hover:enabled,.primary:hover:enabled{background:var(--green-hover)}
+.hero .install,.primary,.heading .primary{background:var(--green);color:white;border-color:transparent}
+.hero .install:hover:enabled,.primary:hover:enabled{background:var(--green-hover)}
 .row{gap:16px;border-bottom:1px solid var(--line);padding:14px 6px}
 .row:hover{background:var(--side)}
 em{font-size:13px;font-style:normal;width:25px;text-align:center;color:var(--muted)}
@@ -92,8 +93,6 @@ dialog::backdrop{background:#040913ac;backdrop-filter:blur(5px)}
  .cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:1fr auto;gap:4px}.card p{margin:0}.card .controls{grid-column:2;grid-row:1/3;margin:auto}.row>span{display:none}
 }
 @media(max-width:760px){
- aside{position:static;width:100%;flex-direction:row;align-items:center;overflow:auto;border:0;border-bottom:1px solid var(--line);padding:6px 10px;gap:3px}
- aside>*{flex:none}aside small{display:none}aside button{white-space:nowrap;gap:6px}strong{font-size:17px;padding:5px}
  main{margin:0}.demo{display:none}label{width:100%}header{padding-block:10px}
  article{padding-top:16px}.feature{width:67%}.feature p{font-size:13px}.chip{width:48%;right:-4%}
 }
@@ -102,7 +101,7 @@ dialog::backdrop{background:#040913ac;backdrop-filter:blur(5px)}
  .hero{border-radius:14px}.feature{width:100%;padding:19px 16px 61px}.feature p{max-width:60%}.feature h2{max-width:65%;font-size:24px}
  .chip{width:66%;right:-16%;top:-18%}.slider{bottom:14px;right:10px;gap:5px}.feature .controls{position:absolute;bottom:14px;left:12px;gap:6px}
  .feature button{font-size:11px;padding:8px}.slider button{padding:5px}
- .card p,.card .controls button:last-child,kbd{display:none}.card{padding:11px}
+ .card p,.card .controls>button:last-child,kbd{display:none}.card{padding:11px}
  .row{padding:12px 0;gap:7px}.mark{width:35px;height:35px}.row>.action{min-width:0}.action{padding:8px;font-size:11px}
  h4{font-size:13px}h3{font-size:17px}h1{font-size:24px}.heading button{padding-inline:4px;font-size:12px}em{width:19px;font-size:11px}
 }
@@ -117,7 +116,61 @@ h3 .count{font-size:11px;letter-spacing:0;font-weight:500;margin-left:6px}@media
 .chip{display:grid;place-items:center;width:43%;background:radial-gradient(var(--line) .8px,transparent 1px) center/16px 16px;mask-image:linear-gradient(90deg,transparent,#000 30%)}
 .chip img{width:min(40%,126px);max-height:65%;object-fit:contain}
 @media(max-width:550px){.chip{right:0;top:-8%;width:42%}.chip img{width:55%}}
-:root[data-theme=dark] aside button[aria-current]{background:#262c36;color:#f0f6fc;box-shadow:inset 3px 0 #4493f8}
+:root[data-theme=dark] aside button[aria-current]{background:#212830;color:#f0f6fc;box-shadow:inset 3px 0 #4493f8}
 :root[data-theme=dark] header{border-color:#212830}
 :root[data-theme=dark] aside{border-color:#30363d}
 :root[data-theme=dark] .brand{border:1px solid #3d444d}
+header{height:68px;padding:0 18px;gap:14px}
+header label{min-width:0;flex:1;max-width:530px;margin:0 0 0 auto;background:var(--bg)}
+header strong{padding:0;font-size:18px;letter-spacing:-.4px}
+header .brand{width:36px;height:36px}
+aside button{color:var(--text)}
+aside button svg{color:var(--muted)}
+aside>small:first-child{margin-top:18px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:550px){header strong{font-size:0;gap:0}header label{padding-inline:8px;gap:5px}}
+@media(max-width:760px){
+ header{padding:0 10px;gap:8px;height:60px}
+ aside{position:sticky;top:60px;z-index:2;width:100%;flex-direction:row;align-items:center;overflow-x:auto;padding:5px 8px;border:0;border-bottom:1px solid var(--line);scrollbar-width:thin}
+ aside small{display:none}
+ aside>*{flex:none}
+ aside button{white-space:nowrap;gap:5px;padding:6px 9px;font-size:12px;min-height:32px}
+ aside footer{display:flex}
+}
+@media(max-width:380px){aside button svg{display:none}}
+
+.appActions{display:flex;align-items:center;gap:8px;flex:none}
+.repoLink,.install,.feature .repoLink,.feature .install{padding:9px 12px;gap:6px;border:1px solid var(--line);background:var(--control);color:var(--text);font-size:13px;white-space:nowrap;justify-content:center}
+.install,.feature .install{background:var(--green);border-color:transparent;color:white;min-width:90px}
+button.install:hover:enabled{background:var(--green-hover)}
+.appActions .install:disabled{background:var(--control);color:var(--muted)}
+.installHelp{border-top:1px solid var(--line);padding-top:16px}
+.installHelp code{display:block;user-select:all;margin-bottom:12px}
+@media(max-width:1120px){.card .controls>button:last-child{display:none}.card .appActions{gap:5px}.card .appActions button{padding:8px;font-size:12px;min-width:0}}
+@media(max-width:760px){.feature .controls{flex-wrap:wrap}.feature{padding-bottom:54px}}
+@media(max-width:550px){
+ .feature{padding-bottom:64px}.feature .controls{right:8px;flex-wrap:nowrap}.feature .controls>button{position:absolute;bottom:47px;left:0}.feature p{margin-bottom:42px}
+ .repoLink,.install,.feature .repoLink,.feature .install{min-width:0;font-size:12px;padding:8px;gap:4px}
+ .appActions{gap:5px}.appActions .repoLink svg,.card .controls>button{display:none}
+ .row .name{min-width:60px}.row{flex-wrap:wrap}.row .appActions{margin-left:auto}
+ .card{grid-template-columns:minmax(0,1fr) auto}.summary>div{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:370px){.appActions .install svg{display:none}.feature .controls{left:7px}.slider{right:5px}}
+.mention{display:flex;align-items:center;gap:16px;padding:16px 6px;border-bottom:1px solid var(--line)}
+.mention:hover{background:var(--side)}
+.mention h4 button{padding:0;font-weight:650;text-align:left}
+.mention h4 button:hover{color:var(--accent)}
+.mention .name p{white-space:normal;margin-top:3px}
+.appActions .options{border:1px solid var(--line);color:var(--accent);font-size:13px;padding:8px 10px}
+.mark img{border-radius:7px}
+@media(max-width:650px){
+ .mention{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:10px}
+ .mention .appActions{grid-column:2}
+ .appActions .options{padding:8px;font-size:12px}
+ .options svg{display:none}
+ .row:has(.options){flex-wrap:wrap}
+ .row:has(.options) .name{min-width:105px}
+}
+.surge{display:flex;align-items:center;gap:5px;font-size:13px;margin-top:12px;color:var(--accent)}@media(max-width:550px){.surge{max-width:64%}.feature .controls button{padding:7px;font-size:12px}.feature .controls svg{display:none}}
+aside button svg.platformMark{display:block;flex:none}
+aside button[aria-current] .platformMark{color:var(--accent)}

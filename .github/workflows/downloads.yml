@@ -1,0 +1,26 @@
+name: Refresh installer download charts
+on:
+  schedule:
+    - cron: '22 21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: installer-chart
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - run: node downloads.mjs --test && node downloads.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add download-history src/downloads.json
+          git diff --cached --quiet || git commit -m "Refresh Windows installer download charts"
+          git push

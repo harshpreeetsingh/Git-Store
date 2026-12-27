@@ -43,6 +43,7 @@ const platformApps=listings.map((rows,i)=>rows.map((r):Entry=>{
 }))
 export const charts=[...platformApps,devEntries]
 export const platformDate=snapshot.platformDate
-export const apps=[...new Map<string,Entry>([...platformApps.flat().reverse(),...featured].map(a=>[a[1].toLowerCase(),a])).values()]
+export const argus:Entry=['Argus','Ray-lea/Argus','Utilities','What made your PC freeze last night? Rewind up to 30 days and see which apps used the most CPU and memory.',Zap,'#7adfab','Latest',undefined,undefined,'https://github.com/Ray-lea/Argus/releases/latest','Windows']
+export const apps=[...new Map<string,Entry>([...platformApps.flat().reverse(),...featured,argus].map(a=>[a[1].toLowerCase(),a])).values()]
 export const initial=Object.fromEntries(apps.map(a=>[a[1],a[7]])) as Record<string,string|undefined>
 export const date=snapshot.date

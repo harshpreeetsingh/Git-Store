@@ -182,5 +182,12 @@
   "KDE/krita": "KDE.Krita",
   "ip7z/7zip": "7zip.7zip",
   "Signalapp/Signal-Desktop": "OpenWhisperSystems.Signal",
-  "syncthing/syncthing": "BillStewart.SyncthingWindowsSetup"
+  "syncthing/syncthing": "BillStewart.SyncthingWindowsSetup",
+  "nodejs/node": "OpenJS.NodeJS.LTS",
+  "PowerShell/PowerShell": "Microsoft.PowerShell",
+  "FiloSottile/mkcert": "FiloSottile.mkcert",
+  "sxyazi/yazi": "sxyazi.yazi",
+  "DevToys-app/DevToys": "DevToys-app.DevToys",
+  "x64dbg/x64dbg": "x64dbg.x64dbg",
+  "lencx/ChatGPT": "lencx.ChatGPT"
 }

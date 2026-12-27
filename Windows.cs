@@ -112,16 +112,60 @@ partial class GitStore:Form {
  }
  state=next;ready=true;
  }
+ async Task<string> InstallArgus(){
+  bool arm=String.Equals(Environment.GetEnvironmentVariable("PROCESSOR_ARCHITEW6432")??Environment.GetEnvironmentVariable("PROCESSOR_ARCHITECTURE"),"ARM64",StringComparison.OrdinalIgnoreCase);
+  string cpu=arm?"arm64":"x64";
+  string name="Argus_0.9.2_"+cpu+"-setup.exe";
+  string url="https://github.com/Ray-lea/Argus/releases/download/v0.9.2/"+name;
+  string expected=arm?"7f093c6cca01d2ad90fedd7d7747d1cec885ff68b370a531422f794ffde9d596":"4a8300aa0024393802b7b45d343e3532ed9e901860906a0e5ab1279aa2fbbb38";
+  if(MessageBox.Show(this,"Install Argus 0.9.2 ("+cpu+") from github.com/Ray-lea/Argus?\n\nGitStore will verify the installer and open the Windows setup wizard.","GitStore",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return "Installation cancelled.";
+  Send("Installing Argus",true,"Downloading…");
+  byte[] bytes;
+  using(var client=Client()){
+   client.DownloadProgressChanged+=(s,e)=>Send("Installing Argus",true,"Downloading…",e.ProgressPercentage);
+   bytes=await client.DownloadDataTaskAsync(new Uri(url));
+  }
+  Send("Installing Argus",true,"Verifying installer…");
+  using(var hash=System.Security.Cryptography.SHA256.Create()){
+   if(BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","").ToLowerInvariant()!=expected)throw new InvalidDataException("Installer checksum mismatch.");
+  }
+  string dir=Path.Combine(Path.GetTempPath(),"GitStore-"+Guid.NewGuid().ToString("N"));
+  Directory.CreateDirectory(dir);
+  string file=Path.Combine(dir,name);
+  try{
+   File.WriteAllBytes(file,bytes);
+   File.WriteAllText(file+":Zone.Identifier","[ZoneTransfer]\r\nZoneId=3\r\nHostUrl="+url+"\r\n");
+   Send("Installing Argus",true,"Complete Windows setup…");
+   using(var setup=Process.Start(new ProcessStartInfo(file){UseShellExecute=true,WorkingDirectory=dir})){
+    if(setup==null)return "Check the Argus setup window.";
+    await Task.Run(()=>setup.WaitForExit());
+    return setup.ExitCode==0?"Argus setup finished.":"Argus setup closed with code "+setup.ExitCode+".";
+   }
+  }finally{try{File.Delete(file);Directory.Delete(dir);}catch(IOException){}catch(UnauthorizedAccessException){}}
+ }
  async void ReceiveCommand(object sender,CoreWebView2WebMessageReceivedEventArgs e){
  if(e.Source!=path||view.CoreWebView2.Source!=path)return;
  string request;try{request=e.TryGetWebMessageAsString();}catch{return;}
  if(String.IsNullOrEmpty(request)||request.Length>160)return;
+ if(Regex.IsMatch(request,@"^/trending(/developers)?(/[a-zA-Z0-9+_%.-]+)?\?since=(daily|weekly|monthly)(&sponsorable=1)?$")&&!request.Contains("/.")){
+   string html="";
+   try{
+     var get=(System.Net.HttpWebRequest)System.Net.WebRequest.Create("https://github.com"+request);
+     get.AllowAutoRedirect=false;
+     get.UserAgent="GitStore";
+     using(var response=await get.GetResponseAsync())
+     using(var reader=new StreamReader(response.GetResponseStream(),Encoding.UTF8))html=await reader.ReadToEndAsync();
+   }catch(System.Net.WebException){}
+   if(!IsDisposed&&!Disposing)view.CoreWebView2.PostWebMessageAsJson(json.Serialize(new {type="trending",request,html}));
+   return;
+ }
  if(request=="self-check"){await CheckLatest();return;}
  if(request=="self-install"){await InstallSelf();return;}
  if(busy){Send("WinGet is busy. Please wait…",true);return;}
  busy=true;
  string result="";
  try{
+ if(request=="install-argus"){changing=true;result=await InstallArgus();return;}
  if(request=="scan"){Send("Checking installed apps…",true);await Scan();return;}
  if(!ready){result="Refresh the library first.";return;}
  var parts=request.Split(' ');
@@ -143,7 +187,7 @@ partial class GitStore:Form {
  }
  if(done>0)result=(install?"Installation finished. ":remove?"Uninstalled "+ids[0]+". ":"Updated "+done+" of "+ids.Length+". ")+result;
  Send(operation,true,"Refreshing library…");try{await Scan();if(remove&&done>0&&state.ContainsKey(ids[0]))result="WinGet still detects "+ids[0]+". Refresh to check again.";}catch(Exception ex){result+=" Refresh failed. "+ex.Message;}
- }catch(Exception ex){result="WinGet unavailable. Check App Installer and refresh. "+ex.Message;}
+ }catch(Exception ex){result=(request=="install-argus"?"Argus setup failed. ":"WinGet unavailable. Check App Installer and refresh. ")+ex.Message;}
  finally{changing=false;busy=false;Send(result,false);}
  }
 }
