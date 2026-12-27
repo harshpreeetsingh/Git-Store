@@ -24,7 +24,7 @@ partial class GitStore:Form {
  GitStore(){
  using(var reader=new StreamReader(typeof(GitStore).Assembly.GetManifestResourceStream("packages.json")))
  allowed=new HashSet<string>(json.Deserialize<Dictionary<string,string>>(reader.ReadToEnd()).Values);
- Text="GitStore 1.00.01";Width=1240;Height=850;StartPosition=FormStartPosition.CenterScreen;
+ Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath); Text="GitStore 1.00.01";Width=1240;Height=850;StartPosition=FormStartPosition.CenterScreen;
  BackColor=System.Drawing.Color.FromArgb(13,17,23);
  view.Dock=DockStyle.Fill;Controls.Add(view);
  FormClosing+=(s,e)=>{if(busy&&e.CloseReason==CloseReason.UserClosing&&changing){e.Cancel=true;MessageBox.Show(this,"Wait for the current package operation to finish.","GitStore");}};

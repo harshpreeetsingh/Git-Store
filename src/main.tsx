@@ -1,7 +1,9 @@
+import brand from "../src-tauri/icons/icon.png?inline"
+import {logo} from "./logos"
 import {useState,useRef,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Chip} from "./Chip"
-import {Sun,Moon,ChevronLeft,ChevronRight,ExternalLink,Info,Star,Blocks,Monitor,Laptop,Terminal,Smartphone,Tablet,Zap,House,ChartNoAxesColumn,TrendingUp,PackageCheck,RefreshCw,Search,GitFork,ArrowRight,RotateCcw,Check,X} from 'lucide-react'
+import {Sun,Moon,ChevronLeft,ChevronRight,ExternalLink,Info,Star,Blocks,Monitor,Laptop,Terminal,Smartphone,Tablet,Zap,House,ChartNoAxesColumn,TrendingUp,PackageCheck,RefreshCw,Search,ArrowRight,RotateCcw,Check,X} from 'lucide-react'
 import {developerDate,charts,platformDate,top,featured,date,apps,weekly,type Entry} from './catalog'
 import './style.css'
 
@@ -76,8 +78,8 @@ function App(){
  const visible=source.filter(a=>(cat==='All'||(developer?(a[2]==='Both'||a[2]===(cat==='Libraries'?'Library':'Framework')):cat===a[2]))&&a.slice(0,4).join(' ').toLowerCase().includes(q))
  const home=!q&&!page&&cat==='All'
  function mark(a:Entry){
-  const Icon=a[4]
-  return <button aria-label={"Details for "+a[0]} onClick={()=>show(a)} className="mark" style={{color:a[5],background:a[5]+'1c'}}><Icon size={23}/></button>
+  const src=logo(a[1])
+  return <button aria-label={"Details for "+a[0]} onClick={()=>show(a)} className="mark">{src?<img src={src} alt=""/>:a[0].slice(0,2).toUpperCase()}</button>
  }
  function action(a:Entry){
   const id=idOf(a)
@@ -91,7 +93,7 @@ function App(){
   return <button className="action" onClick={()=>window.open("https://github.com/"+a[1],"_blank","noopener,noreferrer")}>GitHub<ExternalLink size={13}/></button>
  }
  return <>
- <aside><strong><GitFork size={31}/>GitStore</strong><small>Discover</small>
+ <aside><strong><img className="brand" src={brand} alt=""/>GitStore</strong><small>Discover</small>
  {[0,1,2,5,6,7,8,9,10,3,4].map(i=>{const p=pages[i];const Icon=icons[i];return <div key={p}>
  {i===10&&<small>Development</small>}{i===5&&<small>Platforms</small>}{i===3&&<small>Library</small>}
  <button aria-label={p} aria-current={page===i?'page':undefined} onClick={()=>go(i)}><Icon size={18}/>{i===10?<span className="devTitle">{p}</span>:i>=5?systems[i-5]:p}{i===4&&updates.length>0&&<b>{updates.length}</b>}</button></div>})}

@@ -1,0 +1,20 @@
+Resized PNGs for app identification. Dashboard Icons by Homarr Labs (Apache 2.0). Trademarks belong to their owners.
+2dust/v2rayN 2dust/v2rayN/HEAD/v2rayN/v2rayN.Desktop/v2rayN.png
+KDE/krita KDE/krita/HEAD/krita/pics/branding/default/256-apps-krita.png
+ShareX/ShareX ShareX/ShareX/HEAD/ShareX.HelpersLib/Resources/ShareX_Logo.png
+audacity/audacity homarr-labs/dashboard-icons/main/png/audacity.png
+bitwarden/clients bitwarden/clients/main/apps/desktop/resources/icons/256x256.png
+brave/brave-browser brave/brave-core/master/app/theme/brave/product_logo_128.png
+clash-verge-rev/clash-verge-rev clash-verge-rev/clash-verge-rev/dev/src-tauri/icons/128x128.png
+flutter/flutter homarr-labs/dashboard-icons/main/png/flutter.png
+ip7z/7zip homarr-labs/dashboard-icons/main/png/7zip.png
+keepassxreboot/keepassxc homarr-labs/dashboard-icons/main/png/keepassxc.png
+laurent22/joplin homarr-labs/dashboard-icons/main/png/joplin.png
+microsoft/PowerToys microsoft/PowerToys/HEAD/installer/PowerToysSetupVNext/Images/logo150.png
+microsoft/terminal microsoft/terminal/HEAD/res/terminal/images/StoreLogo.scale-400.png
+microsoft/vscode homarr-labs/dashboard-icons/main/png/visual-studio-code.png
+mltframework/shotcut mltframework/shotcut/HEAD/icons/shotcut-logo-320x320.png
+obsproject/obs-studio obsproject/obs-studio/HEAD/frontend/cmake/linux/icons/obs-logo-256.png
+rustdesk/rustdesk homarr-labs/dashboard-icons/main/png/rustdesk.png
+signalapp/Signal-Desktop homarr-labs/dashboard-icons/main/png/signal.png
+syncthing/syncthing homarr-labs/dashboard-icons/main/png/syncthing.png
