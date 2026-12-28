@@ -6,7 +6,7 @@
 
 Discover open-source apps, explore GitHub projects and browse Windows installer download charts.
 
-**[Download GitStore](https://harshpreeetsingh.github.io/Git-Store/#downloads)** · [Open the web app](https://harshpreeetsingh.github.io/Git-Store/app/) · [Release files and checksums](https://github.com/harshpreeetsingh/Git-Store/releases/latest)
+**[Download GitStore](https://harshpreeetsingh.github.io/Git-Store/#downloads)** · [Open the web app](https://harshpreeetsingh.github.io/Git-Store/app/) · [Release files and checksums](https://github.com/harshpreeetsingh/Git-Store/releases/latest) · [Code signing policy](https://harshpreeetsingh.github.io/Git-Store/signing.html)
 
 ![The GitStore catalog](docs/store.png)
 

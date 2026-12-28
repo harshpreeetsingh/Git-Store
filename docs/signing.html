@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code signing policy · GitStore</title>
+<style>body{font:17px/1.65 system-ui;background:#010409;color:#f0f6fc;margin:8vh auto;padding:0 24px;max-width:650px}a{color:#58a6ff}h2{font-size:20px;margin-top:32px}</style>
+<a href="./#downloads">← GitStore downloads</a>
+<h1>Code signing policy</h1>
+<h2>Release 1.00.03</h2>
+<p>The Windows executable is unsigned. The Mac app uses an ad hoc signature without Apple notarization. Neither identifies a verified publisher. The Android APK uses GitStore’s release key. The iOS IPA is unsigned and requires separate provisioning. On iPhone or iPad, use the <a href="./app/">web app</a> in Safari.</p>
+<p>Compare each download with SHA256SUMS.txt on the <a href="https://github.com/harshpreeetsingh/Git-Store/releases/tag/1.00.03">release page</a>. A matching checksum checks file integrity. It does not establish publisher identity.</p>
+<h2>Review and approval</h2>
+<p><a href="https://github.com/harshpreeetsingh">Harshpreet Singh</a> is the committer, reviewer and signing approver for <a href="https://github.com/harshpreeetsingh/Git-Store">GitStore</a>. Outside contributions require maintainer review, including changes to build scripts and workflows.</p>
+<p>Windows signing requires multi-factor authentication for repository and signing access, a build from the reviewed source revision in GitHub Actions, and explicit maintainer approval of each signing request. Third-party packages retain their own publishers and are outside this policy.</p>
+<a href="privacy.html">Privacy policy</a></html>
