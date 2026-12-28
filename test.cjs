@@ -3,7 +3,7 @@ const {chromium}=require("playwright"),assert=require('node:assert/strict');
 const b=await chromium.launch({channel:process.env.TEST_BROWSER || "msedge"});try{
 let p=await b.newPage()
 await p.clock.setFixedTime(new Date(require('./docs/app/discovery.json').updated))
-await p.route('**/discovery.json',route=>route.abort())
+await p.route('**/{discovery,rankings,downloads}.json',route=>route.abort())
 await p.goto(require("url").pathToFileURL(require("path").resolve("dist/index.html")).href);
 const ids=require('./src/winget.json')
 const available=new Set(Object.keys(ids).map(repo=>repo.toLowerCase()))
@@ -15,6 +15,8 @@ assert(await p.locator("aside").isVisible())
 for(let [name,count] of [['Libraries & Frameworks',200],['Home',0],['Most Starred',starred],['Weekly',require('./src/downloads.json').weekly.rows.length],['Monthly',require('./src/downloads.json').monthly.rows.length],...['Windows','Mac','Linux','Android','iOS'].map((x,i)=>[x,200])]){
 await navigate(name)
 assert.equal(await p.locator('.row').count(),count)
+assert.equal(await p.getByText(/Ranked by GitHub|Windows desktop only|Partial counts|Open GitStore.exe|through Dec 15/).count(),0)
+assert.equal(await p.locator('aside button[aria-label="Installed"],aside button[aria-label="Updates"]').count(),0)
 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+w)
 if(count)assert.match(await p.locator('.row a').first().getAttribute('href'),/^https:\/\/github.com\//)
 }}
@@ -42,7 +44,8 @@ await navigate(name)
 await p.locator('input').fill('flutter/flutter')
 assert.equal(await p.locator('.row').count(),name==='Home'?1:0)
 }
-const lists=require('./src/platform-apps.json')
+const counts=require('./docs/app/rankings.json').counts
+const lists=require('./src/platform-apps.json').map(rows=>rows.slice().sort((a,b)=>(counts[b.repo.toLowerCase()]??-1)-(counts[a.repo.toLowerCase()]??-1)))
 for(const [idx,os] of ['Windows','Mac','Linux','Android','iOS'].entries()){
  await navigate(os)
  const links = await p.locator('.row a:first-of-type').evaluateAll(
@@ -84,7 +87,7 @@ await p.getByRole('button',{name:'Install Ollama',exact:true}).click()
 assert.match(await p.locator('.installHelp code').innerText(),/brew install --cask ollama-app/)
 await p.keyboard.press('Escape')
 await navigate('Home')
-const daily=await p.locator('.hero .repoLink,.mention .repoLink').evaluateAll(links=>links.map(x=>x.title))
+const daily=await p.locator('.hero .repoLink[title],.mention .repoLink[title]').evaluateAll(links=>links.map(x=>x.title))
 assert.equal(new Set(daily).size,6)
 assert.equal(await p.locator('.mention .maker').count(),5)
 assert.equal(await p.getByText(/Weekly chart/).count(),0)

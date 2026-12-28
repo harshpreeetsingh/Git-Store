@@ -14,7 +14,7 @@ export function useDaily(){
    setNow(time)
    if(time-last<3600000)return
    last=time
-   fetch('https://harshpreeetsingh.github.io/Git-Store/app/discovery.json',{
+   fetch('https://raw.githubusercontent.com/harshpreeetsingh/Git-Store/main/docs/app/discovery.json',{
     credentials:'omit',cache:'no-cache',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)
    }).then(r=>r.ok?r.json():null).then(feed=>{
     if(active&&Array.isArray(feed?.apps)&&feed.apps.length<=100&&selectDaily(feed.apps,time).length)

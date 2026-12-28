@@ -1,3 +1,4 @@
+import {useRankings} from './rankings'
 import {Account} from "./Account"
 import {platformMarks} from './PlatformMarks'
 import {useDownloads} from './downloadCharts'
@@ -9,7 +10,7 @@ import {useState,useRef,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Chip} from "./Chip"
 import {Download,Sun,Moon,ExternalLink,Info,Star,Blocks,House,TrendingUp,Flame,PackageCheck,RefreshCw,Search,ArrowRight,RotateCcw,Check,X} from 'lucide-react'
-import {developerDate,charts,platformDate,top,featured,date,apps,weekly,type Entry} from './catalog'
+import {charts,top,featured,apps,weekly,type Entry} from './catalog'
 import './style.css'
 import {Trending} from './TrendingView'
 
@@ -83,7 +84,8 @@ function App(){
  const downloadPage=page===2||page===12
  const target:Platform=page>=5&&page<=9?systems[page-5]:desktopOS||'Windows'
  const plan=(a:Entry)=>developer?undefined:planFor(a,target)
- const source=platform?charts[page-5]:page===1?top:downloadPage?downloads.rows:page===3?installed:page===4?updates:page===0&&q?allApps:apps
+ const rank=useRankings()
+ const source=platform?rank(charts[page-5]):page===1?rank(top):downloadPage?downloads.rows:page===3?installed:page===4?updates:page===0&&q?allApps:apps
  const visible=source.filter(a=>(!direct||!!plan(a))&&(cat==='All'||(developer?(a[2]==='Both'||a[2]===(cat==='Libraries'?'Library':'Framework')):cat===a[2]))&&a.slice(0,4).join(' ').toLowerCase().includes(q))
  const home=!q&&!page&&cat==='All'
  function creator(a:Entry){
@@ -120,18 +122,17 @@ function App(){
  }
  const wordmark=<strong><img className="brand" src={brand} alt=""/>GitStore</strong>
  const navigation=<aside aria-label="Store navigation"><small>Discover</small>
- {[0,1,2,12,5,6,7,8,9,11,10,3,4].map(i=>{const p=pages[i];const Icon=icons[i];return <div key={p}>
+ {[0,1,2,12,5,6,7,8,9,11,10,...(bridge?[3,4]:[])].map(i=>{const p=pages[i];const Icon=icons[i];return <div key={p}>
  {i===11&&<small>Developer’s Section</small>}{i===5&&<small>Platforms</small>}{i===3&&<small>Library</small>}
  <button aria-label={p} aria-current={page===i?'page':undefined} onClick={()=>go(i)}><Icon size={18}/>{i===10?<span className="devTitle">{p}</span>:p}{i===4&&updates.length>0&&<b>{updates.length}</b>}</button></div>})}
  <footer>{bridge&&self&&<div className="self"><p title={self.status}>GitStore {self.current}</p><button disabled={working||self.checking} title={self.status} onClick={()=>bridge.postMessage("self-check")}>{self.checking?"Checking…":self.status.startsWith("Check failed")?"Retry update check":"Check for updates"}</button></div>}{bridge&&<button disabled={working} onClick={()=>request('scan')}><RotateCcw size={16}/>{working?'Working…':'Refresh library'}</button>}</footer></aside>
  return <>
- <header>{wordmark}<label><Search size={18}/><input ref={input} placeholder={(page===11||platform||page===1||downloadPage)?"Search "+pages[page]+"…":"Search apps, repositories…"} aria-label={(page===11||platform||page===1||downloadPage)?"Search "+pages[page]:"Search all apps"} value={query} onChange={e=>search(e.target.value)} onKeyDown={e=>{if(e.key==='Escape')search('')}}/>{query?<button aria-label="Clear search" onClick={()=>search('')}><X size={16}/></button>:<kbd>Ctrl K</kbd>}</label><span className="demo" title={bridge?undefined:"Open GitStore.exe on Windows to install apps"}>{bridge?(working?'Working…':ready?'WinGet · '+installed.length+' installed':'WinGet unavailable'):'GitStore · 1.00.02'}</span><Account/><button className="theme" aria-label={light?'Use dark theme':'Use light theme'} onClick={()=>setLight(!light)}>{light?<Moon size={18}/>:<Sun size={18}/>}</button></header>
+ <header>{wordmark}<label><Search size={18}/><input ref={input} placeholder={(page===11||platform||page===1||downloadPage)?"Search "+pages[page]+"…":"Search apps, repositories…"} aria-label={(page===11||platform||page===1||downloadPage)?"Search "+pages[page]:"Search all apps"} value={query} onChange={e=>search(e.target.value)} onKeyDown={e=>{if(e.key==='Escape')search('')}}/>{query?<button aria-label="Clear search" onClick={()=>search('')}><X size={16}/></button>:<kbd>Ctrl K</kbd>}</label><span className="demo">{bridge?(working?'Working…':ready?'WinGet · '+installed.length+' installed':'WinGet unavailable'):'GitStore · 1.00.02'}</span><Account/><button className="theme" aria-label={light?'Use dark theme':'Use light theme'} onClick={()=>setLight(!light)}>{light?<Moon size={18}/>:<Sun size={18}/>}</button></header>
  {navigation}
  <main>
  {page===11?<Trending query={query} actions={repo=>{const a=allApps.find(x=>x[1].toLowerCase()===repo.toLowerCase());return a&&plan(a)?action(a):null}}/>:<article>{bridge&&self?.available&&<div className="heading offer"><strong>GitStore {self.available} available</strong><button className="primary" disabled={working||self.checking} onClick={()=>bridge.postMessage("self-install")}>Update &amp; restart</button></div>}<div className="heading"><h1>{q&&!platform&&page!==1&&!downloadPage?'Search results':page===0?'Discover':pages[page]}</h1>{(q||cat!=='All')&&<span className="count">{visible.length} results</span>}
  {!q&&page===4&&updates.length>0&&<button className="primary" disabled={working||!ready} onClick={()=>request("update-all")}>Update All ({updates.length})</button>}</div>
  {page===4&&self&&<p>GitStore {self.current} · {self.status}</p>}
- {(page===3||page===4)&&<p>{bridge?'Showing supported GitStore apps detected by WinGet.':'Open GitStore.exe to manage your Windows apps.'}</p>}
  {(page<3||downloadPage||platform||q)?<nav>{(page===1||downloadPage||page>=5&&page<=7||page===0&&!!q)&&<button aria-pressed={direct} onClick={()=>setDirect(!direct)}><Download size={14}/>Direct install only</button>}{page===1&&<button aria-pressed={!direct} onClick={()=>setDirect(false)}>All repositories</button>}{(developer?["All","Libraries","Frameworks"]:platform?categories.filter(c=>c==="All"||source.some(a=>a[2]===c)):categories).map(c=><button key={c} aria-pressed={cat===c} onClick={()=>filter(c)}>{c}</button>)}</nav>:null}
  {home&&<>
  {spotlight&&<>
@@ -152,21 +153,17 @@ function App(){
  <div className="summary">{mark(a)}<div><h4><button onClick={()=>show(a)}>{a[0]}</button></h4><span>{a[2]}</span></div></div>
  <p>{a[3]}</p><div className="controls">{action(a)}<button onClick={()=>show(a)} aria-label={'More about '+a[0]}><Info size={17}/></button></div></div>)}</section>
  </>}
- {developer&&<p>{visible.length} of 200 repositories · Ranked by GitHub stars · {developerDate}</p>}
- {platform&&!developer&&<p>{visible.length} of {source.length} projects {page===5&&bridge?'· '+source.filter(a=>idOf(a)).length+' with WinGet ':''}· Ranked by GitHub star events through Dec 15, 2026</p>}
- {!q&&page===1&&<p>{direct?target+" · "+visible.length+" installable apps":source.length+" Windows repositories"} · Ranked by stars · {date}</p>}
- {downloadPage&&<p>Windows installer downloads on GitHub · Last {page===12?30:7} days · {downloads.date} UTC · {source.length} ranked from {downloads.sample} tracked repositories{downloads.partial&&<><br/>Partial counts · Older installers without a baseline are excluded.</>}</p>}
  {!home&&visible.map(a=><div className="row" key={a[1]}>
  {(developer||!q)&&(page===1||downloadPage||platform)&&<em>{(developer||direct?visible:source).indexOf(a)+1}</em>}
- {mark(a)}<div className="name"><h4><a href={"https://github.com/"+a[1]} target="_blank" rel="noreferrer" title={'View '+a[0]} onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();show(a)}}}>{a[0]}</a></h4><p>{downloadPage?"↓ "+downloads.count(a)+" downloads · "+a[1]:a[1]}{downloadPage?"":a[9]?" · "+a[8]?.toLocaleString("en-US")+" star events"+(platform?"":" · "+a[10]):a[8]!=null?" · ★ "+a[8].toLocaleString("en-US"):""}</p></div>
+ {mark(a)}<div className="name"><h4><a href={"https://github.com/"+a[1]} target="_blank" rel="noreferrer" title={'View '+a[0]} onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();show(a)}}}>{a[0]}</a></h4><p>{downloadPage?"↓ "+downloads.count(a)+" downloads · "+a[1]:a[1]}{downloadPage?"":a[9]&&!platform?" · "+a[8]?.toLocaleString("en-US")+" star events"+(platform?"":" · "+a[10]):a[8]!=null?" · ★ "+a[8].toLocaleString("en-US"):""}</p></div>
  <span>{!q&&(page===3||page===4)?state[idOf(a)].filter(Boolean).join(' → '):a[2]}</span>{page===3&&bridge?<div className="manage">{state[idOf(a)][1]&&action(a)}<button className="action remove" disabled={working||!ready} title={idOf(a)} aria-label={'Uninstall '+a[0]} onClick={()=>request('uninstall '+idOf(a))}>Uninstall</button></div>:action(a)}</div>)}
- {!home&&!visible.length&&<section className="empty">{!q&&(page===3||page===4)?(!bridge?'Windows desktop only':working?'Checking WinGet…':!ready?'Refresh the library to retry.':page===4?'No available updates for supported apps.':'No supported apps detected.'):<>No matching apps.<button onClick={()=>go(page)}>Clear filters</button></>}</section>}
+ {!home&&!visible.length&&<section className="empty">{!q&&(page===3||page===4)?(working?'Checking WinGet…':!ready?'Refresh the library to retry.':page===4?'No available updates for supported apps.':'No supported apps detected.'):<>No matching apps.<button onClick={()=>go(page)}>Clear filters</button></>}</section>}
  </article>}</main>
  <dialog ref={modal} aria-labelledby="app-name" onClose={()=>{show(undefined);setCopyStatus('Copy command')}} onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
  {details&&<div className="panel">
  <div className="heading"><small>{details[2]}</small><button aria-label="Close details" onClick={()=>modal.current?.close()}><X size={18}/></button></div>
  <AppProfile key={details[1]} app={details} plan={selected}/>
- {details[8]!=null&&<p><Star size={14}/> {details[8].toLocaleString("en-US")} {details[9]?'star events':'stars'}</p>}
+ {details[8]!=null&&<p><Star size={14}/> {details[8].toLocaleString("en-US")} {details[9]&&!platform?'star events':'stars'}</p>}
  {selected&&!(selected.os==='Windows'?bridge:desktopOS===selected.os)?<div className="installHelp">
  <h4>Install on {selected.os}</h4>
  <p>Open GitStore on {selected.os}, select {details[0]} and confirm the package from {selected.source}. {selected.os==='Windows'?'Requires WinGet.':selected.os==='Mac'?'Requires Homebrew.':'Requires Flatpak and the Flathub remote.'}</p>
