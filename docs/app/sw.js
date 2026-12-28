@@ -1,4 +1,4 @@
-const cacheName='gitstore-catalog-1.00.02-auth1'
+const cacheName='gitstore-catalog-1.00.03'
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','icon.png','small.png','manifest.webmanifest']))))
 self.addEventListener('fetch',e=>{
  const url=new URL(e.request.url)

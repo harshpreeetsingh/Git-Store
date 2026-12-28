@@ -33,7 +33,7 @@ Open GitStore.exe and press **Ctrl + K**. Search for **PowerToys** and check the
 
 Supported desktop apps can be installed with confirmation via WinGet on Windows, Homebrew on macOS or Flatpak on Linux with a user Flathub remote. Web and mobile builds offer browsing and install guidance. Weekly and monthly rankings reflect tracked GitHub installer downloads. Coverage is partial until daily baselines accumulate.
 
-If you used GitStore before the cross-platform launch, install 1.00.02 manually in a new folder because the version number was reset.
+If you used GitStore before the cross-platform launch, install 1.00.03 manually in a new folder because the version number was reset.
 
 ## Build
 
