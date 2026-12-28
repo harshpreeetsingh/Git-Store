@@ -24,6 +24,6 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts
       - run: npm run build
-      - run: node test.cjs && node progress-test.cjs && node self-test.cjs
+      - run: node downloads.mjs --test && node account-test.cjs && node test.cjs && node progress-test.cjs && node self-test.cjs
         env:
           TEST_BROWSER: chrome

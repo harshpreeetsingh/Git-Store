@@ -1,9 +1,51 @@
 #!/usr/bin/python3
-import gi, pathlib, urllib.parse
+import json, re, gi, pathlib, urllib.parse
 gi.require_version('Gtk','3.0')
 gi.require_version('WebKit2','4.1')
-from gi.repository import Gtk, WebKit2, Gio
+from gi.repository import Gtk, WebKit2, Gio, GLib
 page=pathlib.Path('/usr/share/gitstore/index.html').as_uri()
+packages={v:k for k,v in json.loads(pathlib.Path('/usr/share/gitstore/linux.json').read_text()).items()}
+busy=False
+def prompt(title,body,confirm=False):
+    dialog=Gtk.MessageDialog(transient_for=window,modal=True,text=title)
+    dialog.format_secondary_text(body)
+    if confirm:
+        dialog.add_button("Cancel",Gtk.ResponseType.CANCEL)
+    dialog.add_button("Install" if confirm else "OK",Gtk.ResponseType.OK)
+    dialog.set_default_response(Gtk.ResponseType.CANCEL if confirm else Gtk.ResponseType.OK)
+    ok=dialog.run()==Gtk.ResponseType.OK
+    dialog.destroy()
+    return ok
+def install(app):
+    global busy
+    if app not in packages or not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]+',app):
+        return
+    if busy:
+        prompt("Installation in progress","Please wait until the current installation finishes.")
+        return
+    if not prompt("Install "+app+"?",packages[app]+"\nSource: Flathub · Flatpak for this user\nReview the app permissions before using it.",True):
+        return
+    busy=True
+    window.set_title("Installing "+app+"…")
+    def done(proc,result,*args):
+        global busy
+        busy=False
+        window.set_title("GitStore")
+        try:
+            _,out,err=proc.communicate_utf8_finish(result)
+            if proc.get_successful():
+                prompt("Installation complete",app)
+            else:
+                prompt("Installation failed",(err or out or "")[-650:]+"\nCheck your user Flathub setup at flathub.org/setup")
+        except GLib.Error as e:
+            prompt("Installation failed",str(e))
+    try:
+        proc=Gio.Subprocess.new(['/usr/bin/flatpak','install','--user','--noninteractive','-y','flathub',app],Gio.SubprocessFlags.STDOUT_PIPE|Gio.SubprocessFlags.STDERR_PIPE)
+        proc.communicate_utf8_async(None,None,done)
+    except GLib.Error as e:
+        busy=False
+        window.set_title("GitStore")
+        prompt("Flatpak unavailable",str(e))
 def policy(view,decision,kind):
     if kind not in (WebKit2.PolicyDecisionType.NAVIGATION_ACTION,WebKit2.PolicyDecisionType.NEW_WINDOW_ACTION):
         return False
@@ -12,13 +54,16 @@ def policy(view,decision,kind):
         return False
     decision.ignore()
     url=urllib.parse.urlsplit(uri)
-    if url.scheme=='https' and url.netloc in ['github.com','apps.apple.com','formulae.brew.sh','f-droid.org']:
+    if url.scheme=='gitstore-install' and url.netloc=='package' and view.get_uri()==page:
+        GLib.idle_add(install,urllib.parse.unquote(url.path[1:]))
+    if url.scheme=='https' and url.netloc in ['github.com','apps.apple.com','formulae.brew.sh','f-droid.org','flathub.org']:
         Gio.AppInfo.launch_default_for_uri(uri,None)
     return True
 window=Gtk.Window(title='GitStore')
 window.set_default_size(1200,810)
 window.set_icon_name('gitstore')
 web=WebKit2.WebView()
+web.get_settings().set_user_agent_with_application_details('GitStoreLinux','1')
 web.connect('decide-policy',policy)
 window.add(web)
 window.connect('destroy',Gtk.main_quit)

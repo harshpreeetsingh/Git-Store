@@ -17,10 +17,12 @@ export function useDownloads(month:boolean){
     const response=await fetch('https://raw.githubusercontent.com/harshpreeetsingh/Git-Store/main/src/downloads.json',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)})
     if(!response.ok)return
     const d=await response.json()
-    if(!/^\d{4}-\d\d-\d\d$/.test(d.date)||!Number.isInteger(d.sample))return
+    if(!/^\d{4}-\d\d-\d\d$/.test(d.date)||!Number.isInteger(d.sample)||d.sample<Math.min(200,bundled.sample))return
     for(const chart of [d.weekly,d.monthly]){
-     if(!Array.isArray(chart.rows)||chart.rows.length>200||!entries(chart).length)return
-     if(!chart.rows.every((pair:unknown)=>Array.isArray(pair)&&typeof pair[0]==='string'&&Number.isSafeInteger(pair[1])))return
+     if(!Array.isArray(chart.rows)||chart.rows.length>200||!entries(chart).length||typeof chart.partial!=='boolean')return
+     if(!chart.rows.every((pair:unknown)=>Array.isArray(pair)&&typeof pair[0]==='string'&&Number.isSafeInteger(pair[1])&&pair[1]>0))return
+     if(new Set(chart.rows.map((pair:[string,number])=>pair[0].toLowerCase())).size!==chart.rows.length)return
+     if(chart.rows.some((pair:[string,number],i:number)=>i>0&&pair[1]>chart.rows[i-1][1]))return
     }
     setData(old=>old.date<d.date?d:old)
    }catch{}

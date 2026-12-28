@@ -1,0 +1,2227 @@
+[
+ [
+  "ArtCraft Launcher",
+  "storytold/craft-launcher",
+  "Install, update, and open every app in the Craft App Suite from one place."
+ ],
+ [
+  "Orca",
+  "stablyai/orca",
+  "Ship 100x With The Agent IDE"
+ ],
+ [
+  "Nextcloud",
+  "nextcloud-releases/desktop",
+  "The Nextcloud Desktop Client is a tool to synchronise files from Nextcloud Server with your computer."
+ ],
+ [
+  "PhotoCraft",
+  "storytold/photocraft",
+  "Image editing: an open-source, clean-room reimplementation of Adobe Photoshop, rebuilt in pure Rust."
+ ],
+ [
+  "OrcaSlicer",
+  "OrcaSlicer/OrcaSlicer",
+  "G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)"
+ ],
+ [
+  "VectorCraft",
+  "storytold/vectorcraft",
+  "Vector illustration; an open-source, clean-room reimplementation of Adobe Illustrator, rebuilt in pure Rust"
+ ],
+ [
+  "Strata",
+  "Niko1221/Strata",
+  "Runs AI models on your own computer for chat, coding and image work."
+ ],
+ [
+  "LightCraft",
+  "storytold/lightcraft",
+  "Photo library and raw development; an open-source, clean-room reimplementation of Adobe Lightroom, rebuilt in pure Rust"
+ ],
+ [
+  "FlClash",
+  "concord-net/FlClash",
+  "A multi-platform proxy client based on Clash Meta,simple and easy to use, open-source and ad-free."
+ ],
+ [
+  "Vencord",
+  "Vencord/Installer",
+  "The cutest Discord client mod"
+ ],
+ [
+  "Nuvio Desktop",
+  "NuvioMedia/NuvioDesktop",
+  "A desktop media app for Windows, macOS, and Linux. Browse, organize, and play media from sources you add.\n"
+ ],
+ [
+  "SolidCraft",
+  "tangency-labs/solidcraft",
+  "Open-source parametric 3D CAD built in Rust."
+ ],
+ [
+  "Craft Anything",
+  "storytold/craft-anything",
+  "See how any website, app or game works, then have AI build your own version; an open-source, clean-room engine in pure Rust."
+ ],
+ [
+  "Folia",
+  "chthollyphile/folia-major",
+  "A music player with immersive full-screen lyrics."
+ ],
+ [
+  "FreeLLMAPI",
+  "tashfeenahmed/freellmapi",
+  "Local OpenAI-compatible router that aggregates free LLM providers."
+ ],
+ [
+  "EffectCraft",
+  "storytold/effectcraft",
+  "Motion graphics and visual effects; an open-source, clean-room reimplementation of Adobe After Effects, rebuilt in pure Rust"
+ ],
+ [
+  "OpenClaw Companion",
+  "openclaw/openclaw-windows-node",
+  "Windows companion suite for OpenClaw - System Tray app, Shared library, Node, and PowerToys Command Palette extension"
+ ],
+ [
+  "BetterGI",
+  "babalae/better-genshin-impact",
+  "BetterGI · UI automation testing tools for Genshin Impact"
+ ],
+ [
+  "any-listen",
+  "any-listen/any-listen-desktop",
+  "A cross-platform private music playback service"
+ ],
+ [
+  "Koala Clash",
+  "coolcoala/koala-clash",
+  "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience"
+ ],
+ [
+  "Open CAD Studio",
+  "HakanSeven12/OpenCADStudio",
+  "A CAD application built with Rust — 2D/3D drawing, DWG/DXF support, and GPU-accelerated rendering."
+ ],
+ [
+  "SideQuest",
+  "SideQuestVR/SideQuest",
+  "SideQuest is a place to get more apps for your Oculus Quest, it is a completely safe way to enjoy some cutting edge content in VR and expand the capability of your standalone VR headset."
+ ],
+ [
+  "Aspia Client",
+  "dchapyshev/aspia",
+  "Remote desktop and file transfer tool. Allows you to connect to and control Hosts."
+ ],
+ [
+  "Tesseract-OCR - open source OCR engine",
+  "tesseract-ocr/tesseract",
+  "Tesseract Open Source OCR Engine"
+ ],
+ [
+  "Franz",
+  "meetfranz/franz-6",
+  "A free messaging app for services like WhatsApp, Slack, Messenger and many more."
+ ],
+ [
+  "Froststrap",
+  "Froststrap/Froststrap",
+  "Froststrap is a fork of Bloxstrap and Fishstrap, focused on performance and customization."
+ ],
+ [
+  "qBittorrent",
+  "qbittorrent/qBittorrent",
+  "Free and reliable P2P Bittorent client."
+ ],
+ [
+  "Yubico Authenticator",
+  "Yubico/yubioath-flutter",
+  "Authenticator to generate 2-step verification codes using your YubiKey"
+ ],
+ [
+  "SABnzbd",
+  "sabnzbd/sabnzbd",
+  "SABnzbd is an Open Source Binary Newsreader written in Python."
+ ],
+ [
+  "Lemonade Server",
+  "lemonade-sdk/lemonade",
+  "Refreshingly fast LLMs on GPUs and NPUs."
+ ],
+ [
+  "DLSS Swapper",
+  "beeradmoore/dlss-swapper",
+  "DLSS Swapper swap DLSS dlls in games."
+ ],
+ [
+  "NetSpeedTray",
+  "erez-c137/NetSpeedTray",
+  "lightweight, open-source network monitor for Windows that displays live upload/download speeds directly on the Taskbar with a native look and feel."
+ ],
+ [
+  "DBX",
+  "t8y2/dbx",
+  "15MB，lightweight, cross-platform database client. Supports MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, ClickHouse, SQL Server and more."
+ ],
+ [
+  "DeckCraft",
+  "storytold/deckcraft",
+  "Presentations and slide shows: an open-source, modern presentation and slide designer, built in pure Rust."
+ ],
+ [
+  "MusicFree",
+  "maotoumao/MusicFreeDesktop",
+  "A modular, customizable, ad-free free music player."
+ ],
+ [
+  "DeepSeek Harness Desktop",
+  "ningbainb/deepseek-harness-desktop",
+  "A lossless Windows desktop app for DeepSeek Harness with the complete DSH Web UI, plugins, skins, and skill dock."
+ ],
+ [
+  "Panda",
+  "7788dev/PandaTv",
+  "A movie and television client for Windows, Android TV and iPad."
+ ],
+ [
+  "Nextcloud Talk",
+  "nextcloud-releases/talk-desktop",
+  "Official Desktop client for Nextcloud Talk"
+ ],
+ [
+  "Double Commander",
+  "doublecmd/doublecmd",
+  "Free cross platform open source file manager with two panels side by side"
+ ],
+ [
+  "Antigravity Tools",
+  "lbjlaq/Antigravity-Manager",
+  "Professional Antigravity Account Manager & Switcher. One-click seamless account switching for Antigravity Tools. Built with Tauri v2 + React (Rust)."
+ ],
+ [
+  "OpenHashTab",
+  "namazso/OpenHashTab",
+  "OpenHashTab is a shell extension for conveniently calculating and checking file hashes from file properties."
+ ],
+ [
+  "AWS SAM Command Line Interface",
+  "aws/aws-sam-cli",
+  "The AWS Serverless Application Model (SAM) is an open-source framework for building serverless applications."
+ ],
+ [
+  "Onion Board",
+  "Onion-Alien/onion-board",
+  "Free soundboard for Discord and games, with a voice changer, text-to-speech and screen triggers."
+ ],
+ [
+  "ResponsivelyApp",
+  "responsively-org/responsively-app-releases",
+  "A modified browser built using Electron that helps in responsive web development."
+ ],
+ [
+  "Hiddify Next",
+  "hiddify/hiddify-app",
+  "A multi-platform proxy app. Auto, SSH, VLESS, Vmess, Trojan, Reality, Sing-Box, Clash, Xray, Shadowsocks"
+ ],
+ [
+  "OpenPencil",
+  "open-pencil/open-pencil",
+  "An AI-native design editor and open-source Figma alternative."
+ ],
+ [
+  "fzf",
+  "junegunn/fzf",
+  "A general-purpose command-line fuzzy finder"
+ ],
+ [
+  "XiugouTV",
+  "qfw66/xiugou-tv",
+  "A Windows desktop video client that plays the media sources you import, with on-demand and live TV in one interface."
+ ],
+ [
+  "OpenTubeX",
+  "OpenTubeX/OpenTubeX",
+  "A private YouTube client"
+ ],
+ [
+  "Open PDF Studio",
+  "OpenAEC-Foundation/open-pdf-studio",
+  "Free open-source PDF editor for people working with drawings: markup, measuring to scale, revision compare and CAD import."
+ ],
+ [
+  "Surge XT",
+  "surge-synthesizer/surge",
+  "Surge XT open-source synthesizer plugin."
+ ],
+ [
+  "图吧工具箱winui3",
+  "luolangaga/tubatools",
+  "图吧工具箱 winUI3 版"
+ ],
+ [
+  "Winc",
+  "DEEIX-AI/Winc",
+  "A lighter, faster desktop code and text editor built in Rust with its own rendering engine."
+ ],
+ [
+  "MuseLink",
+  "Aenvo/MuseLink",
+  "Lets Muse search, read, and write files in authorized Windows folders and drives, and optionally run project commands in a write-restricted sandbox with local approval."
+ ],
+ [
+  "nomacs - Image Lounge",
+  "nomacs/nomacs",
+  "nomacs is a free, open source image viewer, which supports multiple platforms. You can use it for viewing all common image formats including RAW and psd images."
+ ],
+ [
+  "Koharu",
+  "koharu-rs/koharu",
+  "ML-powered manga translator, written in Rust."
+ ],
+ [
+  "YouTube Music for Desktop",
+  "Venipa/ytmdesktop2",
+  "Beautiful Unofficial YouTube Music desktop app that includes several customizations for users and developers."
+ ],
+ [
+  "Velociraptor",
+  "Velocidex/velociraptor",
+  "Velociraptor is a tool for collecting host based state information using The Velociraptor Query Language (VQL) queries."
+ ],
+ [
+  "sbt",
+  "sbt/sbt",
+  "A build tool for Scala, Java, and more"
+ ],
+ [
+  "OpenGOAL Launcher",
+  "open-goal/launcher",
+  "A launcher for the OpenGOAL Project to simplify usage and installation"
+ ],
+ [
+  "UVtools",
+  "sn4k3/UVtools",
+  "MSLA/DLP, file analysis, calibration, repair, conversion and manipulation"
+ ],
+ [
+  "SmoothCSV",
+  "kohii/smoothcsv3",
+  "A fast, full-featured CSV editor for Windows, macOS, and Linux."
+ ],
+ [
+  "OxideTerm",
+  "AnalyseDeCircuit/oxideterm",
+  "Local-first SSH workspace for local shells and remote machines.Zero Electron, zero OpenSSL, zero telemetry, and no app subscription for core SSH workflows."
+ ],
+ [
+  "Glint",
+  "shadijhade/glint",
+  "A fast file explorer for Windows: every folder's size, instant search across NTFS drives, and ripgrep search inside files."
+ ],
+ [
+  "Mozkey",
+  "koyasi777/mozkey",
+  "Mozcをベースにした、ローカルファーストの日本語入力ソフトウェア"
+ ],
+ [
+  "OpenExtract",
+  "charleswest775/openextract",
+  "Free, open-source app that gets your text messages, photos and voicemails off your iPhone backup and makes them searchable."
+ ],
+ [
+  "TokenTracker",
+  "xiufengsun/TokenTracker",
+  "Local-first AI token usage & cost tracker for 29 AI coding tools — with native apps. Never reads prompts."
+ ],
+ [
+  "ccgui",
+  "zhukunpenglinyutong/desktop-cc-gui",
+  "CC GUI Client (Vibe Coding Platform Designed for Developers)"
+ ],
+ [
+  "mediaChips",
+  "fupdec/MediaChips",
+  "Organize your media files with ease and convenience."
+ ],
+ [
+  "Reader",
+  "hadc188/reader",
+  "A cross-platform desktop port of the Legado reading app."
+ ],
+ [
+  "D2",
+  "d2lang/d2",
+  "A modern diagram scripting language that turns text to diagrams."
+ ],
+ [
+  "Agency Agents",
+  "msitarzewski/agency-agents-app",
+  "Agency Agents is a small, native app for browsing, installing, and tracking the agent personas from msitarzewski/agency-agents across the AI coding tools you actually use."
+ ],
+ [
+  "Steam Game Idler",
+  "zevnda/steam-game-idler",
+  "Farm Steam trading cards, manage achievements, and idle games automatically — an all-in-one alternative to ArchiSteamFarm, Steam Achievement Manager, and Idle Master"
+ ],
+ [
+  "Agentero",
+  "poco-ai/Agentero",
+  "Agent-friendly reference management."
+ ],
+ [
+  "goldendict-ng",
+  "xiaoyifang/goldendict-ng",
+  "The Next Generation GoldenDict. A feature-rich open-source dictionary lookup program, supporting multiple dictionary formats and online dictionaries."
+ ],
+ [
+  "NyaTerm",
+  "nyakang/nyaterm",
+  "A native desktop terminal client for SSH, RDP, VNC, serial, local shell, SFTP, and encrypted configuration sync."
+ ],
+ [
+  "Navidrome",
+  "navidrome/navidrome",
+  "Modern Music Server and Streamer compatible with Subsonic/Airsonic"
+ ],
+ [
+  "WordPress.com",
+  "Automattic/wp-desktop",
+  "A control panel for all your WordPress sites."
+ ],
+ [
+  "Achievement Watcher Next",
+  "Shirowwww/Achievement-Watcher-Next",
+  "Free achievement tracker with unlock popups for Steam, GOG, Epic, Ubisoft, EA, Xbox PC, emulators and RetroAchievements."
+ ],
+ [
+  "TV Rename",
+  "TV-Rename/tvrename",
+  "Media manager that renames and organises TV and movie files."
+ ],
+ [
+  "Prowlarr",
+  "Prowlarr/Prowlarr",
+  "Prowlarr is an indexer manager/proxy built on the popular *arr .net/reactjs base stack to integrate with your various PVR apps."
+ ],
+ [
+  "NextAI Translator",
+  "nextai-translator/nextai-translator",
+  "Cross-platform desktop application for translation based on ChatGPT API."
+ ],
+ [
+  "Pulumi",
+  "pulumi/pulumi-winget",
+  "Pulumi CLI for managing modern infrastructure as code"
+ ],
+ [
+  "SoloMD",
+  "zhitongblog/solomd",
+  "A lightweight Markdown and plain text editor"
+ ],
+ [
+  "Dolt",
+  "dolthub/dolt",
+  "Dolt is a SQL database that you can fork, clone, branch, merge, push and pull just like a git repository."
+ ],
+ [
+  "Clink",
+  "chrisant996/clink",
+  "Clink combines the native Windows shell cmd.exe with the powerful command line editing features of the GNU Readline library, which provides rich completion, history, and line-editing capabilities."
+ ],
+ [
+  "SysManage Agent",
+  "bceverly/sysmanage-agent",
+  "Cross-platform system management agent for SysManage."
+ ],
+ [
+  "Weasis",
+  "nroduit/Weasis",
+  "Weasis is a DICOM viewer available as a desktop application or as a web-based application."
+ ],
+ [
+  "Weather for Command Palette",
+  "baldbeardedbuilder/WeatherExtension",
+  "Weather extension for Microsoft Command Palette"
+ ],
+ [
+  "Motty",
+  "t8y2/motty",
+  "Native desktop SSH workspace: terminal, SFTP/SCP, port forwarding, VNC and RDP desktops, and an AI assistant in one window."
+ ],
+ [
+  "Pinky",
+  "DIYgod/pinky",
+  "Let any AI agent use your iPhone or Android phone from your computer, with you in the loop."
+ ],
+ [
+  "quiet.md",
+  "s1dashu/quiet-md",
+  "A fast, quiet, local-first notes app drawn natively with Rust and GPUI, compatible with Feishu (Lark) DocxXML."
+ ],
+ [
+  "ValTrainer",
+  "idoraz1/ValTrainer",
+  "Free, open-source VALORANT-style aim, movement and utility trainer."
+ ],
+ [
+  "Skills Manager",
+  "xingkongliang/skills-manager",
+  "One app to manage AI agent skills across all your coding tools."
+ ],
+ [
+  "SquirrelDisk",
+  "adileo/squirreldisk",
+  "The easiest open source app you will ever use to detect huge files."
+ ],
+ [
+  "Voltius",
+  "VoltiusApp/voltius",
+  "Cross-platform SSH client and terminal"
+ ],
+ [
+  "RisuAI",
+  "kwaroran/Risuai",
+  "Make your own story. User-friendly software for LLM roleplaying"
+ ],
+ [
+  "balena-cli",
+  "balena-io/balena-cli",
+  "The balena CLI is a Command Line Interface for balenaCloud or openBalena."
+ ],
+ [
+  "Atuin",
+  "atuinsh/atuin",
+  "✨ Magical shell history"
+ ],
+ [
+  "BaoCut (CPU)",
+  "JimLiu/baocut",
+  "Your AI agent for subtitles & video"
+ ],
+ [
+  "Arroxy",
+  "Arroxy/Arroxy",
+  "Video and audio downloader for YouTube and 2000+ other sites"
+ ],
+ [
+  "BitBoxApp",
+  "BitBoxSwiss/bitbox-wallet-app",
+  "Our simple yet powerful desktop app is at the center of the BitBox ecosystem. An all-in-one solution to securely manage your digital assets with ease."
+ ],
+ [
+  "sdroxide",
+  "dividebysandwich/sdroxide",
+  "A native software-defined radio transceiver client."
+ ],
+ [
+  "OpenDeck",
+  "nekename/OpenDeck",
+  "Linux software for the Stream Deck with support for original Elgato Stream Deck plugins"
+ ],
+ [
+  "Strata Manager",
+  "hongfaqiu/strata-manager",
+  "A desktop workspace for local inference with Strata: prepare the runtime, manage models and services, and monitor your local API."
+ ],
+ [
+  "Datadog .NET Tracer",
+  "DataDog/dd-trace-dotnet",
+  "Automatic instrumentation for .NET applications"
+ ],
+ [
+  "dsh-TUI",
+  "ccch1mneyyy/dsh-TUI",
+  "DeepSeek Harness's terminal UI: high performance, low overhead."
+ ],
+ [
+  "GnuCash",
+  "Gnucash/gnucash",
+  "Personal and small-business financial-accounting software"
+ ],
+ [
+  "Aster Mail",
+  "Aster-Privacy/Aster-Mail",
+  "Cross-platform encrypted email client"
+ ],
+ [
+  "DISMTools",
+  "CodingWonders/DISMTools",
+  "The connected place for Windows system administration."
+ ],
+ [
+  "codeg",
+  "spacering-net/codeg",
+  "Aggregate and browse AI coding agent sessions (Claude Code, Codex, Gemini CLI, etc.) in one place. Desktop app, self-hosted server, or Docker."
+ ],
+ [
+  "QontrolPanel",
+  "ChrisLauinger77/QontrolPanel",
+  "An enhanced audio panel for Windows"
+ ],
+ [
+  "Password Safe",
+  "pwsafe/pwsafe",
+  "Popular, secure, and convenient password manager."
+ ],
+ [
+  "Defguard",
+  "DefGuard/client",
+  "Desktop client for managing WireGuard VPN connections, including Defguard instances with multi-factor authentication."
+ ],
+ [
+  "QOwnNotes",
+  "pbek/QOwnNotes",
+  "QOwnNotes is the open source notepad with markdown support and todo list manager"
+ ],
+ [
+  "GGCode Desktop",
+  "topcheer/ggcode",
+  "AI coding agent with a native desktop interface."
+ ],
+ [
+  "AetherSDR",
+  "aethersdr/AetherSDR",
+  "Linux-native SmartSDR client for FlexRadio (FLEX-6000/8600) - Qt6 + C++20"
+ ],
+ [
+  "Codex App Manager",
+  "Wangnov/Codex-App-Manager",
+  "Installer, updater, and uninstaller for the official Codex desktop app."
+ ],
+ [
+  "LeopardWM",
+  "jcardama/LeopardWM",
+  "Scroll-first tiling window manager for Windows 10 and 11."
+ ],
+ [
+  "PeriHub",
+  "hex-dump/perihub",
+  "One app for gaming mice and keyboards across brands, instead of G HUB, SteelSeries GG, iCUE and Razer Synapse"
+ ],
+ [
+  "HEIC Studio",
+  "sc-software-tools/sc-utility-suite-dist",
+  "Convert HEIC/HEIF photos, AVIF and WebP to JPG, PNG, WebP or PDF."
+ ],
+ [
+  "NoteGen",
+  "codexu/note-gen",
+  "A cross-platform AI note-taking application focused on recording and writing."
+ ],
+ [
+  "GitHub Stars Manager",
+  "AmintaCCCP/GithubStarsManager",
+  "AI-powered GitHub stars manager with semantic search, auto-categorization, and release tracking."
+ ],
+ [
+  "Niubash",
+  "unixwin/niubash",
+  "AI-native Bash-compatible shell for Windows"
+ ],
+ [
+  "PilotDeck",
+  "OpenBMB/PilotDeck",
+  "Task-oriented AI Agent productivity platform that isolates files, memory and skills per WorkSpace."
+ ],
+ [
+  "Skykeep",
+  "YashwanthKamireddi/Skykeep",
+  "Your iCloud, at home on Linux and Windows. Free and open source. Not affiliated with Apple."
+ ],
+ [
+  "Tad",
+  "antonycourtney/tad",
+  "Tabular data viewer desktop app, built with Electron"
+ ],
+ [
+  "BiliSail",
+  "CKopoer/BiliSail",
+  "A cross-platform Bilibili third-party client focused on the viewing experience."
+ ],
+ [
+  "Harbor",
+  "crazyrabbit0/harbor",
+  "A desktop Stremio client with a native libmpv player."
+ ],
+ [
+  "RustGIS",
+  "opengeos/RustGIS",
+  "Fast, free and open-source GIS for mapping, analyzing and sharing geospatial data"
+ ],
+ [
+  "Starward",
+  "Scighost/Starward",
+  "An open-source third-party launcher for all PC games of HoYoverse that aims to completely replace the official HoYoPlay launcher."
+ ],
+ [
+  "Cinny desktop",
+  "cinnyapp/cinny-desktop",
+  "Cinny is a matrix client focusing primarily on simple, elegant and secure interface."
+ ],
+ [
+  "Grok App",
+  "RongleCat/grok-app",
+  "Desktop workbench for Grok Build CLI — sessions, projects, media, automations (Tauri 2 · unofficial)."
+ ],
+ [
+  "Clawd on Desk",
+  "rullerzhou-afk/clawd-on-desk",
+  "A pixel desktop pet that watches Claude Code, Codex, Cursor & other AI coding agents — so you don't have to."
+ ],
+ [
+  "OpenPencil",
+  "ZSeven-W/op-studio",
+  "An AI-native vector design tool that turns prompts into editable product interfaces."
+ ],
+ [
+  "LiveAgent",
+  "Stack-Cairn/LiveAgent",
+  "A local-first AI agent desktop client that deeply integrates large language model reasoning with local system tools."
+ ],
+ [
+  "Q-music",
+  "Nshpiter/Q-music",
+  "Cross-platform music player for Windows, Arch Linux, and Android with aggregated search, account-based recommendations, playlist sync, and immersive lyrics."
+ ],
+ [
+  "SeaMeet Snap Recorder",
+  "seameet-ai/SeaMeet-Releases",
+  "SeaMeet: record screen and audio, take screenshot and OCR, and transcribe meetings."
+ ],
+ [
+  "Qube",
+  "dagaza/Qube",
+  "Local hardware-accelerated AI desktop assistant (CPU inference build)"
+ ],
+ [
+  "Achievements",
+  "PSerban93/Achievements",
+  "A desktop application built with Electron that monitors running games and displays achievements animated notifications\n"
+ ],
+ [
+  "DBine",
+  "addlayer-io/dbine",
+  "Manage SQL, NoSQL and analytical databases in one app"
+ ],
+ [
+  "PromptHub",
+  "legeling/PromptHub",
+  "An open-source, local-first AI prompt management tool that helps you efficiently manage, version-control, and reuse your prompts"
+ ],
+ [
+  "OpenCodex",
+  "lidge-jun/opencodex",
+  "Universal provider proxy for OpenAI Codex and Claude Code."
+ ],
+ [
+  "Noctis",
+  "heartached/Noctis",
+  "A music player that respects what's yours."
+ ],
+ [
+  "SpaceSharp",
+  "SpaceSharpApp/SpaceSharp",
+  "Disk space analyzer for Windows that draws each drive as a zoomable treemap so you can see what is using space and clear it."
+ ],
+ [
+  "ArcDLP",
+  "archisvaze/arcdlp",
+  "Video downloader powered by yt-dlp"
+ ],
+ [
+  "RClone Manager",
+  "Zarestia-Dev/rclone-manager",
+  "A powerful, cross-platform GUI for managing Rclone remotes with style and ease."
+ ],
+ [
+  "gohide",
+  "gohide/GoHide",
+  "Hide windows and icons, or keep working locally with Ghost Mode on supported captures."
+ ],
+ [
+  "OpenTokenUsage",
+  "poweruserz/OpenTokenUsage",
+  "Track all your AI coding subscription usage from the Windows system tray."
+ ],
+ [
+  "ClipboardX",
+  "GXSZone/ClipboardX",
+  "Fast, fully offline, encrypted clipboard manager and account vault."
+ ],
+ [
+  "znote",
+  "alagrede/znote-app",
+  "Markdown-based note-taking app for developers"
+ ],
+ [
+  "Waft",
+  "peng2132/WaftMail",
+  "An open-source desktop email client for macOS, Windows, and Linux."
+ ],
+ [
+  "bottom",
+  "ClementTsang/bottom",
+  "Yet another cross-platform graphical process/system monitor."
+ ],
+ [
+  "Quill",
+  "shinycake/quill",
+  "Unofficial, open-source Telegram desktop client with chats, groups, channels, media, calls and several accounts."
+ ],
+ [
+  "Termpolis",
+  "codedev-david/termpolis",
+  "The open-source multi-agent terminal where Claude, Codex, Gemini, and Qwen work together as a team — without your source code leaving the machine."
+ ],
+ [
+  "Work Review",
+  "wm94i/Work-Review",
+  "Automatically records for you which apps you use, which web pages you browse, and how much time you spend on each app throughout the day."
+ ],
+ [
+  "Nightmare TV",
+  "zeze89/nightmare-tv-releases",
+  "IPTV player and recorder for your own M3U playlists and Xtream Codes logins. Ships no channels or content."
+ ],
+ [
+  "Hindsight",
+  "Tomotsugu-dev/Backglance",
+  "Local-first desktop activity tracker with on-device AI daily summaries and optional multi-device sync."
+ ],
+ [
+  "SysManage Server",
+  "bceverly/sysmanage",
+  "Open-source fleet management server for SysManage."
+ ],
+ [
+  "Tandem Commander",
+  "tandemcommander/tandemcommander",
+  "Fast, keyboard-driven two-panel file manager for Windows with archive browsing, file viewers and plugins."
+ ],
+ [
+  "GPROXY Desktop",
+  "LeenHawk/gproxy",
+  "Open-source AI API gateway with a Windows desktop management interface."
+ ],
+ [
+  "RunMacro",
+  "ngvanlong19/runmacro",
+  "No-code Windows and browser automation platform with background auto clicker."
+ ],
+ [
+  "Phrase Strings CLI",
+  "phrase/phrase-cli",
+  "CLI for the Phrase API"
+ ],
+ [
+  "NetSentinel",
+  "ossianericson/netsentinel",
+  "Network security scanner — rogue device detector, STP monitor, and connectivity analyser"
+ ],
+ [
+  "CharacterArc",
+  "uu201/character-arc",
+  "An AI novel-writing desktop application that integrates project settings, character relationships, plot outlines, chapter writing, and multi-model AI collaboration."
+ ],
+ [
+  "USKMaker",
+  "walterfr/UltraStarKaraokeMaker",
+  "AI-powered UltraStar karaoke package generator (lyric sync, pitch, and BPM detection)"
+ ],
+ [
+  "Runner",
+  "yicheng47/runner",
+  "Runs Claude Code, Codex, Copilot CLI and other terminal coding agents together on one mission."
+ ],
+ [
+  "Codem",
+  "sdcxb/codem",
+  "An AI coding assistant desktop client with code generation, file operations, and terminal execution."
+ ],
+ [
+  "TapMap",
+  "olalie/tapmap",
+  "Visualize network connections on an interactive map."
+ ],
+ [
+  "Collapse",
+  "CollapseLauncher/Collapse",
+  "Collapse was originally designed for Honkai Impact 3rd. However, as the project evolved, this launcher is now a game client for all currently released miHoYo Games."
+ ],
+ [
+  "BigText",
+  "Erkinbek/bigtext",
+  "Fast text editor for huge files (1-50+ GB) that never freezes."
+ ],
+ [
+  "via-desktop",
+  "cebby2420/via-desktop",
+  "An Electron application designed to provide an offline experience for VIA."
+ ],
+ [
+  "cc-panes",
+  "wuxiran/cc-pane",
+  "Multi-instance split-pane manager for Claude Code — a cross-platform desktop app built with Tauri 2"
+ ],
+ [
+  "magpie",
+  "newdee/magpie",
+  "Spotlight-style local search for everything you saved and forgot."
+ ],
+ [
+  "NoteBoard",
+  "CrazyFigure/NoteBoard",
+  "Local-first notes, whiteboards, tables and mind maps"
+ ],
+ [
+  "keepane",
+  "newdee/keepane",
+  "Persistent terminal panes, each with its own inbox: a terminal multiplexer with tmux's keys and commands."
+ ],
+ [
+  "SimpliPlay",
+  "A-Star100/simpliplay-desktop",
+  "A simple, cross-platform media player."
+ ],
+ [
+  "webOS Dev Manager",
+  "webosbrew/dev-manager-desktop",
+  "Device/DevMode Manager for webOS TV."
+ ],
+ [
+  "WSA-Next",
+  "wesmar/wsa-next",
+  "Android 15 for the Windows Subsystem for Android on Windows 11, built from AOSP with Google Play."
+ ],
+ [
+  "YARC",
+  "yenebeb/yarc",
+  "A free, open-source browser that works the way Arc did and imports your Arc spaces, pinned tabs, favorites and history."
+ ],
+ [
+  "Nimbus",
+  "nimbus-agent/Nimbus",
+  "Local-first AI agent framework (headless gateway + CLI)"
+ ],
+ [
+  "stormdesk",
+  "d4vid87/stormdesk",
+  "Your weather station, made clear — live conditions, forecasts, alerts, radar, and history on every screen."
+ ],
+ [
+  "GestureSign V2",
+  "Tomclanc/GestureSignv2",
+  "A Windows 11 focused rebuild of GestureSign for touchpad, touchscreen, and mouse gestures."
+ ],
+ [
+  "Mindwtr",
+  "dongdongbh/Mindwtr",
+  "A complete Getting Things Done (GTD) productivity system."
+ ],
+ [
+  "WinSSH-Pageant",
+  "ndbeals/winssh-pageant",
+  "Bridge to Windows OpenSSH agent from Pageant protocol. The OpenSSH agent has the keys and this proxies pageant requests to it."
+ ],
+ [
+  "Zellij",
+  "zellij-org/zellij",
+  "A terminal workspace with batteries included"
+ ],
+ [
+  "HA Desktop Widget",
+  "Robertg761/HA-Desktop-Widget",
+  "Free, open-source Home Assistant desktop app and widget for Windows, macOS and Linux."
+ ],
+ [
+  "Vicoa",
+  "vicoa-ai/vicoa",
+  "Run Claude Code, Codex and other coding agents anywhere, and pick up on any device."
+ ],
+ [
+  "Toolport",
+  "btsouth/toolport",
+  "Local-first MCP gateway. One port for every tool and every AI client."
+ ],
+ [
+  "Gemini Desktop",
+  "sureshjsreddy/gemini-desktop",
+  "Modern native desktop client for Gemini CLI via Agent Client Protocol (ACP)"
+ ],
+ [
+  "Sotto",
+  "doyuli/sotto",
+  "A lightweight, unobtrusive desktop translator for Windows and macOS."
+ ],
+ [
+  "Markview",
+  "szdytom/markview",
+  "A fast, native Markdown reader with publication-quality typography"
+ ],
+ [
+  "Endstate",
+  "substrate-systems/endstate-gui",
+  "Set up a new Windows PC by reinstalling your apps and restoring your settings from one portable file."
+ ],
+ [
+  "DriveCraft",
+  "fballiano/drivecraft",
+  "Light, private, open source replacement for the apps of OneDrive, Dropbox, Box, and more."
+ ],
+ [
+  "Konjugate",
+  "zenineasa/Konjugate",
+  "A graph-native simulation engine for building composable engineering simulations and digital twins."
+ ],
+ [
+  "Frpc-Desktop",
+  "luckjiawei/frpc-desktop",
+  "FRP跨平台桌面客户端，可视化配置，轻松实现内网穿透！"
+ ],
+ [
+  "octeliumctl",
+  "octelium/octelium",
+  "Manage Octelium Cluster resources"
+ ],
+ [
+  "Kivio",
+  "kivio-app/kivio",
+  "A lightweight desktop AI client and screen-level agent: chat, tools, translation, OCR, and visual Q&A in one small app."
+ ],
+ [
+  "Chirpity",
+  "Mattk70/Chirpity-Electron",
+  "Recognizes bird vocalizations in audio recordings."
+ ],
+ [
+  "Gitmun",
+  "cst8t/gitmun",
+  "A cross-platform Git GUI client"
+ ],
+ [
+  "Rain Cleaner",
+  "raincleaner/RainCleaner",
+  "Windows cleaner, driver installer and ransomware guard that explains every change before it makes it. Free, with an optional Pro upgrade."
+ ],
+ [
+  "Pickets",
+  "chrisdfennell/Pickets",
+  "Organizes your Windows desktop into movable, resizable fences."
+ ],
+ [
+  "anonGameTools",
+  "bingjuu/anonGameTools",
+  "Translation, plugins and chat-driven tweaks for Unity games."
+ ],
+ [
+  "Outcasts Fuseforks",
+  "betyourluck/Fuseforks",
+  "Desktop multi-agent AI orchestration - connect agents into workflows, delegate tasks in parallel, and integrate MCP tools."
+ ],
+ [
+  "mdns-browser",
+  "hrzlgnm/mdns-browser",
+  "mDNS Browser"
+ ],
+ [
+  "Chatpane for Messenger",
+  "kristofferR/Chatpane",
+  "Unofficial desktop app for Facebook Messenger, without the rest of Facebook."
+ ],
+ [
+  "Incipit",
+  "caelyreth/incipit",
+  "Free, local-first writing app that keeps every sheet in a notebook folder on your own computer."
+ ],
+ [
+  "Soia",
+  "FengZeng/soia",
+  "High-performance cross-platform media player with HDR/Dolby Vision, WebDAV/DLNA/SMB streaming, dual subtitles, and browser remote control."
+ ],
+ [
+  "Apex Download Manager",
+  "ThembaTman0/apex-download-manager-releases",
+  "Free, open source download manager with up to 32 connections per file, resume from the exact byte, and browser capture."
+ ],
+ [
+  "File Labs",
+  "limburatorul/file-labs",
+  "A dual-pane file manager for Windows 11 with tabs, Quick View, and copies that list every conflict up front and show their speed."
+ ],
+ [
+  "Bloodborne Legendary Run",
+  "LINDECKER-Charles/Bloodborne-Legendary-Run-public",
+  "A Bloodborne companion: game guide and personal hunt tracker across the canvases"
+ ],
+ [
+  "GitWand",
+  "devlint/GitWand",
+  "Git client with deterministic merge-conflict auto-resolution"
+ ],
+ [
+  "QuickBuds",
+  "spizganed/QuickBuds",
+  "Open-source alternative to HeyMelody and realme Link for controlling OnePlus, OPPO and realme earbuds over Bluetooth."
+ ],
+ [
+  "P-ai",
+  "kawayiYokami/P-ai",
+  "A ready-to-use self-growing desktop AI assistant for long-running tasks, memory, agents, tool reviews, MCP, and high-concurrency workspace automation."
+ ],
+ [
+  "KatanA Desktop",
+  "yukiyukiyukihiro/KatanA",
+  "KatanA Desktop"
+ ],
+ [
+  "TaBear",
+  "rgment-dev/Tabear",
+  "Open source browser picker that opens every link in the browser or profile you choose."
+ ],
+ [
+  "TuneFree",
+  "alanbulan/TuneFree",
+  "Open-source desktop music player with aggregated sources, desktop lyrics, and smart discovery."
+ ],
+ [
+  "Deadlock Mod Manager",
+  "deadlock-mod-manager/deadlock-mod-manager",
+  "A mod manager for the Valve game Deadlock."
+ ],
+ [
+  "karikari",
+  "megamega39/karikari",
+  "Image, video, audio and comic viewer for Windows with archive and PDF support"
+ ],
+ [
+  "Kangentic",
+  "Kangentic/kangentic",
+  "Kanban board for running AI coding agents"
+ ],
+ [
+  "Codey",
+  "SuperGness/codey",
+  "An enhancement launcher for the Codex desktop client"
+ ],
+ [
+  "Fynvra",
+  "LAIJiangFeng/fynvra",
+  "Fynvra is an open-source, Pi-powered AI coding workspace featuring parallel multi-agent execution, customizable roles, MCP, Skills, and prompts."
+ ],
+ [
+  "Pane",
+  "ItsJazii/pane",
+  "All your AI subscription limits in one liquid-glass tray popover."
+ ],
+ [
+  "Prune",
+  "jimman0I/prune",
+  "A Windows uninstaller that finds and quarantines what programs leave behind."
+ ],
+ [
+  "Writer Studio",
+  "RALIST/writer-studio-releases",
+  "Local-first writing environment for fiction authors."
+ ],
+ [
+  "keymapper",
+  "houmain/keymapper",
+  "A cross-platform context-aware key remapper"
+ ],
+ [
+  "DBFlux",
+  "0xErwin1/dbflux",
+  "A fast, keyboard-first database client built with Rust and GPUI."
+ ],
+ [
+  "Rustty",
+  "Aleixenandros/Rustty",
+  "Cliente de terminal y gestor de conexiones SSH/SFTP/RDP multiplataforma, escrito en Rust"
+ ],
+ [
+  "Oracle Cloud Infrastructure CLI",
+  "oracle/oci-cli",
+  "Command Line Interface for Oracle Cloud Infrastructure"
+ ],
+ [
+  "SessionGraph",
+  "arvindell/sessiongraph",
+  "Explore and visualize your local coding-agent session history."
+ ],
+ [
+  "CleverCoder",
+  "clevercat64/clevercoder-releases",
+  "A project manager where several AI agents work at once without stepping on each other."
+ ],
+ [
+  "WaveFlow",
+  "InstaZDLL/WaveFlow",
+  "Local-first music player with Hi-Res audio, AutoMix, word-synced lyrics, smart playlists, themes and plugins. No account or subscription."
+ ],
+ [
+  "Burrow",
+  "zeroy1024/Burrow",
+  "Native SSH and file transfer desktop client."
+ ],
+ [
+  "Skrin",
+  "basswaves/skrin",
+  "A local, serverless media library for movies and TV shows"
+ ],
+ [
+  "Sshairy",
+  "Marchen-orz/Sshairy",
+  "A lightweight native SSH client with terminals, SFTP, tunnels and an AI assistant."
+ ],
+ [
+  "Shell360",
+  "nashaofu/shell360",
+  "A cross-platform SSH and SFTP client"
+ ],
+ [
+  "zux",
+  "hrzlgnm/zux",
+  "zux"
+ ],
+ [
+  "Builder.io",
+  "BuilderIO/native-app-distribution",
+  "Collaborative Platform to Build With AI Agents"
+ ],
+ [
+  "solstone",
+  "solpbc/solstone-windows",
+  "the solstone app for windows"
+ ],
+ [
+  "Clawmeter",
+  "tnunamak/clawmeter",
+  "System tray and CLI quota meter for AI coding tools."
+ ],
+ [
+  "SunPack",
+  "Qinjingxue/Sunpack",
+  "Windows archive detection, extraction, and verification tool"
+ ],
+ [
+  "AutoLangSwitcher",
+  "AniDavid/AutoLangSwitcher",
+  "Remembers the keyboard language for each app and restores it when you switch back."
+ ],
+ [
+  "tpdf",
+  "tstone-1/tpdf",
+  "A fast, lightweight PDF viewer and editor."
+ ],
+ [
+  "Hatoba",
+  "scarletkc/Hatoba",
+  "Open-source desktop SSH client with an AI assistant and end-to-end encrypted sync"
+ ],
+ [
+  "Lagrange",
+  "skyjake/lagrange",
+  "Lagrange is a desktop GUI client for browsing the Geminispace web protocol."
+ ],
+ [
+  "2FAGuard",
+  "timokoessler/2FAGuard",
+  "A modern and secure Windows app for managing your 2FA authentication codes"
+ ],
+ [
+  "onefetch",
+  "o2sh/onefetch",
+  "Command-line Git information tool"
+ ],
+ [
+  "Minibee-Viewer",
+  "PanteraPolnocy/Minibee-Viewer",
+  "A tiny Second Life client: a TypeScript / HTML / CSS interface running in a WebView, with a native Rust core (Tauri) doing the heavy lifting underneath. A lightweight buzz into the infinite grid."
+ ],
+ [
+  "Wasmtime",
+  "bytecodealliance/wasmtime",
+  "A fast and secure runtime for WebAssembly"
+ ],
+ [
+  "NetAssistant",
+  "SunJary/NetAssistant",
+  "多协议网络调试工具"
+ ],
+ [
+  "CodeBurn Menubar",
+  "getagentseal/codeburn",
+  "Track AI coding token usage and cost locally, right from the menu bar"
+ ],
+ [
+  "Agent Console",
+  "cyl-castillo/agent-console",
+  "Minimalist AI-native console for directing coding agents inside a repository."
+ ],
+ [
+  "Open UaExplorer",
+  "sanny32/OpenUaExplorer",
+  "Open source OPC UA client for browsing, inspecting, and monitoring OPC UA servers."
+ ],
+ [
+  "GpgFrontend",
+  "saturneric/GpgFrontend",
+  "A modern, cross-platform, open-source GUI for OpenPGP encryption."
+ ],
+ [
+  "Orkas",
+  "Orkas-AI/Orkas",
+  "An open-source, local-first AI desktop app that directs specialist sub-agents and runs your installed coding CLIs."
+ ],
+ [
+  "Tributary",
+  "jm2/tributary",
+  "Tributary is a high-performance, Rhythmbox-style media manager written in pure Rust with GTK4 and libadwaita."
+ ],
+ [
+  "Bottleneck",
+  "Bottleneckonline/Bottleneck-downloads",
+  "Finds what is actually slowing a Windows PC down, ranks it by what it costs, and shows the fix."
+ ],
+ [
+  "Trackhop",
+  "xlollx/Trackhop",
+  "Keeps playlists in sync between music services (beta)"
+ ],
+ [
+  "DiffCode",
+  "ihou/DiffCode",
+  "A lightweight native Git diff viewer for reviewing changes and committing exactly what you choose, without an IDE."
+ ],
+ [
+  "OpenKara",
+  "thedavidweng/OpenKara",
+  "Turn your music library into a karaoke stage."
+ ],
+ [
+  "Kandev",
+  "kdlbs/kandev",
+  "AI Kanban and development environment for orchestrating multiple coding agents."
+ ],
+ [
+  "Nexa SQL",
+  "SosomLab/nexa-sql",
+  "Lightweight cross-platform SQL client (IDE) with the nsql CLI"
+ ],
+ [
+  "OhMyGame",
+  "WhiteTowerAI/ohmygame",
+  "The open-source studio for making games with AI"
+ ],
+ [
+  "ScreenRecorder",
+  "akon47/ScreenRecorder",
+  "A simple recording program with the ability to record screens and audio on your computer."
+ ],
+ [
+  "CoDock",
+  "juejijianghuaa/CoDock-Release",
+  "A local desktop workbench and unified terminal dock for coding agents."
+ ],
+ [
+  "VoxScribe",
+  "ahmedhmam1994/voxscribe-ai-voice-dictation",
+  "Free, offline voice dictation for Windows. Hold a hotkey, talk, and the text is typed into any app."
+ ],
+ [
+  "Viff",
+  "1lck/viff",
+  "A lightweight, native Git and Subversion desktop client, with a read-only project browser, an English/Chinese interface, and optional AI-written commit messages."
+ ],
+ [
+  "AnonHub",
+  "awoaCrim/AnonHub",
+  "Open-source personal AI assistant with a persona, long-term memory, and QQ or WeChat group-chat bots."
+ ],
+ [
+  "RSSH",
+  "rssh-org/rssh",
+  "The SSH client built to be an AI ops copilot"
+ ],
+ [
+  "MyuneMusic",
+  "xiaobaimc/myune_music",
+  "一个基于 Flutter (Dart) 实现的简易本地音乐播放器。"
+ ],
+ [
+  "Cumora",
+  "yetone/cumora-releases",
+  "A chat app for humans and AI agents."
+ ],
+ [
+  "Retune",
+  "open-cli-collective/Retune",
+  "Album-first music library for local audio and Spotify"
+ ],
+ [
+  "Chisel",
+  "Snesnopic/chisel",
+  "Lossless file optimizer and re-compressor"
+ ],
+ [
+  "Sailry Code",
+  "sailry/sailry-code",
+  "Open-source pure-Go native AI coding workstation and multi-Bot team desk for your own machines."
+ ],
+ [
+  "AMLL TTML Tool",
+  "spicylyrics/ttml-tool",
+  "A word-by-word lyrics editor for Apple Music-like lyrics."
+ ],
+ [
+  "Abundio",
+  "emullernl/abundio",
+  "GPU-accelerated terminal workspace that keeps your shells, editor, git workflow and AI coding agents side by side, scoped to one project."
+ ],
+ [
+  "Polypane",
+  "firstversionist/polypane",
+  "The web browser for ambitious developers."
+ ],
+ [
+  "DockMapper",
+  "luqiangbo/dock-mapper",
+  "Windows 任务栏信息条与按键映射工具。"
+ ],
+ [
+  "dsh desktop",
+  "MochiNek0/dsh-desktop",
+  "Unofficial lightweight desktop client for DeepSeek Harness (dsh web), built with Tauri."
+ ],
+ [
+  "Yggdrasil Network",
+  "yggdrasil-network/yggdrasil-go",
+  "The Yggdrasil network is a decentralized, peer-to-peer network that aims to create a more resilient and private internet infrastructure."
+ ],
+ [
+  "SeeBoop",
+  "alexreich/SeeBoop-releases",
+  "Peer-to-peer pet monitoring, no subscription required for live monitoring"
+ ],
+ [
+  "Paperlight",
+  "webKing021/paperlight",
+  "Find any PDF, Word, Excel or PowerPoint file on your PC by name, folder or the text inside."
+ ],
+ [
+  "QymCAD",
+  "QymIs-Tech/QymCAD",
+  "Parametric associative B-rep CAD/CAM"
+ ],
+ [
+  "Reach",
+  "alexandrosnt/Reach",
+  "Open-source SSH client with SFTP, remote desktop, port tunneling and DevOps tools."
+ ],
+ [
+  "FerrumPix",
+  "Bitpainter75/FerrumPix",
+  "Desktop photo manager and image editor with non-destructive RAW development."
+ ],
+ [
+  "pureplayer",
+  "piotrzielinski1994/pureplayer",
+  "pureplayer - a minimal, keyboard-driven desktop video player"
+ ],
+ [
+  "Spice",
+  "spicelang/spice",
+  "Spice is a statically-typed, easy to use and compiled programming language. It supports cross-compilation and is especially useful for programming close to the system."
+ ],
+ [
+  "Cojudge",
+  "cojudge/cojudge",
+  "Offline-first code judge"
+ ],
+ [
+  "Data Maskit",
+  "xiaYuTian11/maskit",
+  "Local privacy masking and real-time restoration gateway for LLMs."
+ ],
+ [
+  "Git Revenge",
+  "Git-Revenge/GitRevenge",
+  "A fast, local-only desktop git client, built for very large repositories."
+ ],
+ [
+  "TalkType",
+  "AchiGever26/talktype",
+  "Free, open-source voice dictation for Windows. Hold a hotkey, speak, and clean text appears at your cursor. English, Hebrew, and 99 more languages — fully local"
+ ],
+ [
+  "CassetteCat",
+  "samyyy2311/CassetteCat-Desktop",
+  "A local-first desktop music player for your audio library"
+ ],
+ [
+  "AntSeed VPR",
+  "Antseed/antseed",
+  "Desktop app for AntSeed, a peer-to-peer AI services network."
+ ],
+ [
+  "波纹音乐",
+  "ldm0715/bowen_music",
+  "An unofficial desktop client for Bowen Music."
+ ],
+ [
+  "QBrowse",
+  "Qu-Bi/QBrowse",
+  "Next-generation privacy-first browser with built-in Tor onion routing, local Gemma AI, and encrypted cloud sync."
+ ],
+ [
+  "GG",
+  "gulbanana/gg",
+  "GG - Gui for JJ"
+ ],
+ [
+  "MAUS",
+  "TERMINATORmdel101/MAUS",
+  "Free, open-source Windows 11 utility that audits, repairs and optimizes the PC with full transparency."
+ ],
+ [
+  "Whatly",
+  "shakaran/whatly",
+  "Feature rich WhatsApp Client for Desktop Linux"
+ ],
+ [
+  "Vega",
+  "hoornet/vega",
+  "A cross-platform desktop client for Nostr"
+ ],
+ [
+  "SchemaCrawler",
+  "schemacrawler/SchemaCrawler-Installers",
+  "Free database schema discovery and comprehension tool"
+ ],
+ [
+  "Unic",
+  "UniClipboard/UniClipboard",
+  "Cross-device clipboard synchronization"
+ ],
+ [
+  "Excel2ZUGFeRD",
+  "lka/excel2zugferd",
+  "Erzeugt ZUGFeRD kompatible PDF aus Excel Daten."
+ ],
+ [
+  "Karuzip",
+  "AAAAAnson/karuzip",
+  "A Windows archive utility for creating ZIP and 7z files and extracting ZIP, RAR and 7z archives."
+ ],
+ [
+  "MarkGo",
+  "quietseek/markgo",
+  "A small and beautiful desktop Markdown app for writing and notes, with WYSIWYG layout and AI assistance."
+ ],
+ [
+  "HLAE",
+  "advancedfx/advancedfx",
+  "Half-Life Advanced Effects (HLAE) is a tool to enrich Source (mainly CS:GO) engine based movie making."
+ ],
+ [
+  "DockHub",
+  "sametgurtuna/DockHub",
+  "A modern, glassmorphic dynamic dock and live widgets for Windows"
+ ],
+ [
+  "ClipMate",
+  "Tsabo/ClipMate",
+  "A powerful clipboard manager for Windows"
+ ],
+ [
+  "UNICREW",
+  "takayukiyukii-commits/unicrew",
+  "A desktop app for assigning tasks to AI agents and tracking their progress."
+ ],
+ [
+  "pstoedit",
+  "woglu/pstoedit",
+  "pstoedit - conversion of PostScript files to other vector formats"
+ ],
+ [
+  "CodeNomad",
+  "NeuralNomadsAI/CodeNomad",
+  "CodeNomad is the command center that puts AI coding on steroids."
+ ],
+ [
+  "Clipboard",
+  "muutot/Clipboard",
+  "A high-performance, local-first, cross-platform clipboard manager."
+ ],
+ [
+  "MediaChef",
+  "Kom1sh/mediachef",
+  "Convert video and audio and transcribe speech to text on your own computer"
+ ],
+ [
+  "Orbit",
+  "vantoan1511/orbit",
+  "A fast, lightweight native desktop application for exploring, monitoring, and managing Kubernetes clusters."
+ ],
+ [
+  "apposition",
+  "jvondev/apposition-releases",
+  "A smart digital workspace to organize web apps, accounts, and tasks in one place."
+ ],
+ [
+  "SHARPpy-Reimagined",
+  "ShianMike/SHARPpy-Reimagined",
+  "Modern sounding analysis and SHARPpy-style rendering for Python 3.11+, Qt6/PySide6, UWyo, ERA5, and WRF workflows."
+ ],
+ [
+  "flipfile",
+  "wcksnrdn/flipfile",
+  "Drop a file. Point to a format. Done. An offline desktop file converter."
+ ],
+ [
+  "Ncored",
+  "NoirArchitects/ncored-app",
+  "Fast PDF editor for large CAD and construction drawings"
+ ],
+ [
+  "Gear",
+  "cLLeB/gear",
+  "AI-native developer terminal built on Tauri and Rust"
+ ],
+ [
+  "TJ Cloud Client",
+  "PlotnikovDL/tjcloud-client",
+  "Клиент для передачи событий технологического журнала 1С в TJCloud."
+ ],
+ [
+  "Mogan STEM",
+  "MoganLab/mogan",
+  "A structured editor based on GNU TeXmacs"
+ ],
+ [
+  "Rikkahub",
+  "yuh-G/rikkahub-desktop",
+  "A native Windows LLM client with multi-provider switching for conversations."
+ ],
+ [
+  "Diario.Avalonia",
+  "GiulianoSpaghetti/Diario.Material",
+  "Un'app diario in avalonia in dialetto Material di Google e linq"
+ ],
+ [
+  "Ant Renamer Qt",
+  "morfredus/ant-renamer-qt",
+  "Batch file renamer, Qt port of Ant Renamer"
+ ],
+ [
+  "Torto",
+  "TortoTech/torto",
+  "A local-first ebook reader built around Focus Mode."
+ ],
+ [
+  "FluentTaskScheduler",
+  "TRGamer-tech/FluentTaskScheduler",
+  "A WinUI 3 app to view, create, run, snooze and manage the tasks of the Windows Task Scheduler."
+ ],
+ [
+  "Nitrocid",
+  "Aptivi/Nitrocid",
+  "A simulator for our future-planned kernel, Nitrocid Kernel!"
+ ],
+ [
+  "Brows",
+  "brows-app/brows",
+  "Brows is a Windows file manager for power users."
+ ],
+ [
+  "RuForge",
+  "UnboundAngel/RuForge",
+  "Desktop app for downloading YouTube video and audio, keeping a local library, and playing it back."
+ ],
+ [
+  "Rebon",
+  "RebonAI/Rebon-Code",
+  "Multi-agent coding with specialized agents orchestrated in a high-performance Rust runtime"
+ ],
+ [
+  "ClypDat",
+  "ClypLabs/ClypDat",
+  "Game clipping and recording for Windows."
+ ],
+ [
+  "WinMD",
+  "toevi/WinMD",
+  "Lightweight Markdown editor and viewer for Windows"
+ ],
+ [
+  "hpsdr-rs",
+  "g0orx/hpsdr-rs",
+  "Desktop client for openHPSDR Protocol 1/2 SDR radios."
+ ],
+ [
+  "Onicord",
+  "OniverseDesign/onicord",
+  "Sovereign, serverless P2P communication platform. Direct voice, video, chat, screen share and addons."
+ ],
+ [
+  "Claude Account Switcher",
+  "akon47/claude-account-switcher-windows",
+  "A Windows system-tray app to switch and concurrently run multiple Claude Code (CLI) accounts."
+ ],
+ [
+  "TriEdit",
+  "aionstech/homebrew-tap",
+  "Office suite for Word documents, PDFs, Excel spreadsheets and PowerPoint slides."
+ ],
+ [
+  "Craftimon Studio",
+  "Tunainvader/craftimon-studio-downloads",
+  "Make technical content that moves: scenes, equations, charts, 3D and animation."
+ ],
+ [
+  "ZenithW Desktop",
+  "boranseasonnew/zenithw",
+  "Free, open-source video and audio downloader for Windows"
+ ],
+ [
+  "rat-commander (rc)",
+  "dividebysandwich/rat-commander",
+  "A terminal file manager in the spirit of Midnight Commander."
+ ],
+ [
+  "RelayPony",
+  "norsehorse-dev/RelayPonyDesktop",
+  "Encrypted direct device-to-device file transfer."
+ ],
+ [
+  "VideoKidnapper",
+  "AES256Afro/VideoKidnapper",
+  "Open-source desktop app to trim, caption, GIF, and download videos from multiple platforms using yt-dlp and FFmpeg."
+ ],
+ [
+  "Voxely",
+  "AryaPaw/voxely",
+  "Windows voice dictation with direct text insertion"
+ ],
+ [
+  "ArcThumb",
+  "citrussoda-com/ArcThumb",
+  "Windows Explorer thumbnail and preview handler for archive files and ebooks."
+ ],
+ [
+  "柳如烟",
+  "vooccc/liuruyan",
+  "A local-first multi-character AI desktop app with long-term memory."
+ ],
+ [
+  "IsleBar",
+  "ds3owl/islebar",
+  "Dynamic Island for the Windows 11 taskbar: music, timers, notifications, search, and AI status (Claude Code, Codex, Antigravity)."
+ ],
+ [
+  "angr-management",
+  "angr/angr-management",
+  "Graphical binary analysis tool."
+ ],
+ [
+  "Bowire",
+  "Kuestenlogik/Bowire",
+  "The API workbench that embeds in your own service. Browser UI and CLI for .NET — gRPC, REST, GraphQL, SignalR, MCP, SSE, WebSocket, MQTT, Socket.IO, OData, Surgewave, Kafka, DIS, UDP."
+ ],
+ [
+  "RegKit",
+  "nohuto/regkit",
+  "Performant registry editor including several new features & improvements"
+ ],
+ [
+  "VersoCon",
+  "lupanostefano/versocon",
+  "Free, 100% offline file converter for photos, PDFs, Office files, DWG drawings and video."
+ ],
+ [
+  "Vibes",
+  "benmdg/vibes-releases",
+  "DJ library organizer that sorts tracks by mood, energy, and technique."
+ ],
+ [
+  "Kojoo Mail",
+  "ekoouu/kojoomail",
+  "Desktop email client that unifies multiple mailboxes in one inbox, with optional AI summaries, to-do extraction and reply drafting."
+ ],
+ [
+  "Voltura Air",
+  "voltura/voltura-air",
+  "Use your phone as a webcam, view your Windows 11 screen, and transfer photos and files."
+ ],
+ [
+  "Prospect Mail",
+  "julian-alarcon/prospect-mail",
+  "Unofficial desktop client for Microsoft Outlook"
+ ],
+ [
+  "CONST API",
+  "llxisdsh/const-api-public",
+  "A desktop gateway that connects AI tools to API providers, subscriptions, and local models."
+ ],
+ [
+  "Casso",
+  "relmer/Casso",
+  "An Apple II family emulator with a built-in, fully AS65-compatible assembler."
+ ],
+ [
+  "Oryx",
+  "wmahfoudh/oryx",
+  "Fast editor for markdown and code, reader for ebooks and comics"
+ ],
+ [
+  "Outcasts Lorekeel",
+  "betyourluck/Lorekeel",
+  "A TRPG game master that never forgets or contradicts - an LLM narrates while a deterministic Rust engine owns the game state."
+ ],
+ [
+  "Objeck",
+  "objeck/objeck-lang",
+  "Objeck is a 64-bit object-oriented and functional programming language designed to be fast, intuitive, and lightweight."
+ ],
+ [
+  "GPT-Load",
+  "tbphp/gpt-load",
+  "A self-hosted AI gateway for multi-channel, multi-credential setups"
+ ],
+ [
+  "wheelofnumfortune.avalonia",
+  "GiulianoSpaghetti/WheelOfNumFortune.Material",
+  "A simple program for guessing cookie discovering only one letter for time. It is not automated. It's in avalonia using the Material dialect of google."
+ ],
+ [
+  "purequery",
+  "piotrzielinski1994/purequery",
+  "purequery - a minimal, keyboard-driven, fully configurable desktop database client"
+ ],
+ [
+  "LucidDesk",
+  "Yuch3nE/luciddesk",
+  "Organize your Windows desktop with panels, folder views, search, and AI agent control."
+ ],
+ [
+  "apic-gui",
+  "rizukirr/apic",
+  "Desktop GUI for apic — design and collaborate on Git-friendly API contracts."
+ ],
+ [
+  "ReFast",
+  "Xieweikang123/ReFast",
+  "A Windows quick launcher based on Tauri 2, similar to uTools, allowing you to quickly launch applications, search files, and manage memos."
+ ],
+ [
+  "Mass Image Compressor",
+  "Cognirush-Labs-LLP/icompress-win",
+  "Compress, convert and resize photos and images in bulk, whole folders at once, offline."
+ ],
+ [
+  "Caprock",
+  "dspv/caprock",
+  "Desktop app that runs and tracks every Claude Code, Codex, OpenCode and Gemini CLI session on your machine."
+ ],
+ [
+  "AI 帳號管理工具",
+  "CloudyWing/AiAccountManager",
+  "Desktop tool for managing AI service accounts and usage."
+ ],
+ [
+  "PrintView3D",
+  "sevagjb/PrintView3D",
+  "Free viewer for STL, 3MF, G-code, FreeCAD, STEP, OBJ and glTF files with one-click hand-off to your slicer."
+ ],
+ [
+  "StarTooth",
+  "slohmaier/StarTooth",
+  "System tray Bluetooth device list and manager with starred favourites."
+ ],
+ [
+  "Verza Next",
+  "SambuddhaRoy/Verza-Next-releases",
+  "All of YouTube Music with no ads, plus 3D covers, lossless downloads and lyrics in time."
+ ],
+ [
+  "CBriscola.Avalonia",
+  "GiulianoSpaghetti/CBriscola.Material",
+  "Il gioco della briscola in c# con avalonia in dialetto material di google, senza multiplayer e coi livelli"
+ ],
+ [
+  "cash",
+  "tomcoolpxl/cash",
+  "Cool Again Shell, one binary with Bash 5.3 and the Unix tools built in, native on Windows"
+ ],
+ [
+  "DJI Metadata Embedder Desktop",
+  "CallMarcus/dji-drone-metadata-embedder",
+  "Desktop app to map DJI drone footage and embed flight telemetry into videos"
+ ],
+ [
+  "MaxLaunchpad",
+  "AwesomeDog/maxlaunchpad",
+  "A simple, reliable launcher that makes your most-used applications instantly accessible from the keyboard"
+ ],
+ [
+  "Daylo",
+  "henfrydls/daylo",
+  "Track your habits and watch your whole year fill in with color."
+ ],
+ [
+  "RicochetRefresh",
+  "blueprint-freespeech/ricochet-refresh",
+  "Anonymous peer-to-peer instant messaging"
+ ],
+ [
+  "Unreal-GUI",
+  "G-POPLO/unreal-GUI",
+  "Unreal-GUI Setup"
+ ],
+ [
+  "Sangoma Phone",
+  "sangoma/desktop-softphone",
+  "The next generation desktop softphone app for FreePBX and PBXact!"
+ ],
+ [
+  "Open CoDesign",
+  "OpenCoworkAI/open-codesign",
+  "Open-source desktop AI design tool — prompt to prototype, BYOK, local-first."
+ ],
+ [
+  "Paperwren",
+  "Razee4315/Paperwren",
+  "A small, offline viewer for PDF and Office files that can also fill, sign, merge and split PDFs."
+ ],
+ [
+  "Project Manager",
+  "cuteyuchen/project-manager",
+  "A modern cross-platform project management tool."
+ ],
+ [
+  "JanusX",
+  "TreeX-xx/JanusX",
+  "A desktop workspace for AI coding: manage projects, split terminals, and bring sessions and project context together."
+ ],
+ [
+  "Flux Launcher",
+  "m1nuzz/flux-launcher",
+  "A lightweight native Windows 11 launcher and file search tool built with Rust and windui."
+ ],
+ [
+  "Token Use",
+  "russmckendrick/tokenuse",
+  "Desktop app for local AI coding tool token and cost usage"
+ ],
+ [
+  "Simple Markdown Viewer",
+  "KrunchMuffin/SimpleMarkdownViewer",
+  "A lightweight markdown and Mermaid viewer and editor with live preview"
+ ],
+ [
+  "Hourglass",
+  "i2van/hourglass",
+  "This project is the modified simple countdown timer for Windows."
+ ],
+ [
+  "Sedjem",
+  "MohammedEl-sayedAhmed/sedjem",
+  "Transcripts of Egyptian Arabic–English meetings and calls, made on your own computer, with each speaker told apart by voice."
+ ],
+ [
+  "JASPE PDF",
+  "OxFaTech/JASPE-PDF-Release",
+  "PDF viewer and editor: edit text, fill in forms, several files as tabs."
+ ],
+ [
+  "GPUpad",
+  "houmain/gpupad",
+  "A flexible GLSL and HLSL shader editor and IDE."
+ ],
+ [
+  "Tide",
+  "yotam1001/tide-music",
+  "Native Windows music player built for low RAM use."
+ ],
+ [
+  "Pawn Appétit",
+  "Pawn-Appetit/pawn-appetit",
+  "A chess game analysis tool for Windows"
+ ],
+ [
+  "Oxolan",
+  "fastdesignindia-collab/oxolan-releases",
+  "LAN file sharing for Windows and Mac offices - no cloud."
+ ],
+ [
+  "Gopass CLI",
+  "gopasspw/gopass",
+  "gopass is a simple but powerful password manager for your terminal"
+ ],
+ [
+  "Mini-Term",
+  "dreamlonglll/mini-term",
+  "Desktop Terminal Manager Built for the AI Era"
+ ],
+ [
+  "Circularity",
+  "AtharvGogia/Circularity-for-Windows",
+  "A file converter that lives at your cursor."
+ ],
+ [
+  "Rank Analysis",
+  "wnzzer/rank-analysis",
+  "League of Legends companion that turns match history into data-driven AI match reviews."
+ ],
+ [
+  "LumeTerm",
+  "wmwlwmwl/LumeTerm",
+  "Lightweight, high-performance, cross-platform terminal client"
+ ],
+ [
+  "OpenBiliClaw",
+  "whiteguo233/OpenBiliClaw",
+  "Local-first open-source cross-platform AI content discovery agent."
+ ],
+ [
+  "MDNote",
+  "Lahai-Roi/MDNote",
+  "Lightweight Markdown and TXT editor for Windows with a formatted (WYSIWYG) view."
+ ],
+ [
+  "Portly",
+  "erdemsoftware/portly",
+  "Fast, portable local PHP development environment (Apache / Nginx, PHP, MySQL / MariaDB) for Windows."
+ ],
+ [
+  "APISwitch",
+  "kbkkb/APISwitch",
+  "Provider switcher and local routing gateway for AI coding assistants."
+ ],
+ [
+  "Digital Detox",
+  "telcoray/DigitalDetox",
+  "Locks your screen for a set amount of time, so you actually take that break."
+ ],
+ [
+  "LycanZip",
+  "Aegisulf/LycanZip",
+  "An open-source, ad-free, lightweight archive manager for Windows."
+ ],
+ [
+  "OpenFic",
+  "syrizelink/OpenFic",
+  "An all-in-one, cross-platform, AI-native writing tool for fiction authors."
+ ],
+ [
+  "Keet",
+  "amsdias/Keet",
+  "A low-CPU terminal audio player with real-time visualizations, a parametric EQ and synced lyrics."
+ ],
+ [
+  "Anabolic",
+  "RaptorTwentyOne/Anabolic",
+  "Task Manager on steroids. A Windows task manager that stays responsive under load and shows who is doing what, and why."
+ ],
+ [
+  "Aurora",
+  "Neurogis44/aurora-mises-a-jour",
+  "Free Windows hardware monitor that explains PC health in plain words"
+ ],
+ [
+  "DoomTools",
+  "MTrop/DoomTools",
+  "Doom-related tools for Java. Home of DECOHack and lots of other utilities. Build WAD projects (and soon, other kinds) with ease!"
+ ],
+ [
+  "IATerm",
+  "infiniact/homebrew-iaterm",
+  "Next-gen AI-powered remote terminal with multi-workspace, SSH connections and intelligent command execution"
+ ],
+ [
+  "Headlamp",
+  "kubernetes-sigs/headlamp",
+  "Kubernetes web UI."
+ ],
+ [
+  "RetainPDF",
+  "wxyhgk/retain-pdf",
+  "A desktop tool that translates PDFs while preserving layout, formulas, and structure."
+ ],
+ [
+  "AIS",
+  "Anode1/ais",
+  "Save links, notes and passwords under your own tags. Offline, no account."
+ ],
+ [
+  "Yobi",
+  "WellWells/yobi",
+  "AI automation for the desktop. Flows run on your own machine and need no AI API key."
+ ],
+ [
+  "DSH Manager",
+  "Liaoyuanxinghuo/DSH-Plugin-Manager",
+  "A desktop GUI manager for DSH (DeepSeek Harness)"
+ ],
+ [
+  "MeiliOps",
+  "SrilalS/MeiliOps",
+  "The desktop admin app for Meilisearch."
+ ],
+ [
+  "Lamina",
+  "Chill-Astro/Lamina-Calculator",
+  "Math on a Sheet of Glass, Extended with User-Made Scripties. A WinUI 3 Calculator for Windows 11!"
+ ],
+ [
+  "opentrack",
+  "bircni/aitrack",
+  "Live limits, reset times and spend for Claude Code, Codex and Cursor"
+ ],
+ [
+  "quicklook",
+  "GuoJikun/quicklook",
+  "quicklook 是使用 Tauri v2 开发的 Windows 平台的文件预览工具"
+ ],
+ [
+  "Corral",
+  "Captain-VII/Corral",
+  "Free and open source process manager, an alternative to Process Lasso."
+ ],
+ [
+  "ViceSharp",
+  "sharpninja/vice-sharp",
+  "VICE-compatible Commodore 64 emulator (Avalonia GUI)."
+ ],
+ [
+  "Aetox Harness",
+  "Mikedev115/Aetox-Harness",
+  "A Windows desktop AI agent that does the work on your own machine."
+ ],
+ [
+  "BarSQL",
+  "Bare7a/BarSQL",
+  "SQL client for PostgreSQL, MySQL, SQL Server, ClickHouse, SQLite and Turso"
+ ],
+ [
+  "消极压制",
+  "zyzsdy/NegativeEncoder",
+  "NegativeEncoder is a GUI tool for video encoding using QuickSync and NVENC."
+ ],
+ [
+  "Clavis Encrypt",
+  "clavisenc/FileEncryptionApp-updates",
+  "Encrypt files with a password on your PC. No account, nothing uploaded."
+ ],
+ [
+  "OmniDB",
+  "heptau/omnidb",
+  "Revived open-source database management tool (PostgreSQL-focused)"
+ ],
+ [
+  "RidoGuard",
+  "Ridocompany/ridoguard-releases",
+  "Windows privacy and security tool that shows every change first, logs it, and can roll most changes back."
+ ],
+ [
+  "Pane-Aafff623",
+  "Aafff623/pane",
+  "Local-first AI usage dashboard"
+ ],
+ [
+  "Devolutions Microsoft RDP Extensions",
+  "Devolutions/MsRdpEx",
+  "Microsoft RDP Client Extensions"
+ ],
+ [
+  "LuminalShine",
+  "NortheBridge/luminalshine",
+  "A Modern Self-hosted High Performance Sunshine-compatible game stream host for Moonlight designed for Windows 11 and Windows 11 Insider Preview. Maintained by the NortheBridge Foundation."
+ ],
+ [
+  "OpenASR Desktop",
+  "QuintinShaw/openasr",
+  "Private, offline speech-to-text and dictation for Windows, powered by the open-source OpenASR engine -- no cloud, no telemetry, fully local."
+ ],
+ [
+  "LightTable",
+  "reville/lighttable-digital-darkroom",
+  "Digital darkroom for RAW photography and film simulation"
+ ],
+ [
+  "Codex Remote",
+  "chensunlai/codex-remote",
+  "Run the Codex Remote Agent on Windows and reach the official Codex and Claude Code plugins from a phone."
+ ],
+ [
+  "SSHTermaq",
+  "f1resh/sshtermaq",
+  "PuTTY-compatible SSH client with tabs, split panes and an SFTP/SCP file manager"
+ ],
+ [
+  "CachyMonitor",
+  "YOUNES-2-wq/cachymonitor",
+  "Moniteur système gaming — CPU, GPU, RAM, températures et statistiques de FPS"
+ ],
+ [
+  "RightType",
+  "k-affan-th/RightType",
+  "Fixes Thai/English text typed in the wrong keyboard layout, without retyping."
+ ],
+ [
+  "CarbonPaper",
+  "White-NX/carbonPaper",
+  "An open-source screen history app for Windows. Find what you've seen on your screen."
+ ],
+ [
+  "Plover",
+  "opensteno/plover",
+  "Open source stenotype engine"
+ ],
+ [
+  "VietTelex",
+  "ptrinh/viettelex",
+  "Fast, private Vietnamese keyboard (Telex/VNI) for Windows: no underline, no data collection."
+ ],
+ [
+  "Handy Tool",
+  "patrick-1984/handy-tool",
+  "Local speech-to-text dictation for Windows. Press a key, speak, and the words land in the field you were typing in."
+ ],
+ [
+  "LightZone",
+  "ktgw0316/LightZone",
+  "A professional-level digital darkroom and photo editor."
+ ],
+ [
+  "chiavdf",
+  "Chia-Network/chiavdf",
+  "Chia VDF client and benchmarking tools"
+ ],
+ [
+  "grocy-desktop",
+  "grocy/grocy-desktop",
+  "ERP beyond the fridge"
+ ],
+ [
+  "tuna",
+  "univrsal/tuna",
+  "Song information plugin for obs-studio"
+ ],
+ [
+  "DeepSeek Harness Desktop",
+  "hongfeiyucode/deepseek-harness-desktop",
+  "A desktop client for DeepSeek Harness that needs no terminal or Node.js installation."
+ ],
+ [
+  "polaris",
+  "misxzaiz/Polaris",
+  "Cross-platform desktop client for multi-engine AI coding assistants"
+ ],
+ [
+  "Noteline",
+  "flowlab-works/noteline-releases",
+  "Markdown editor and viewer for the .md files in your folders"
+ ]
+]

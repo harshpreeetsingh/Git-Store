@@ -35,6 +35,8 @@ const devEntries=developer.rows.map((r):Entry=>{
  const kind=tags.includes('library')?(tags.includes('framework')?'Both':'Library'):'Framework'
  return [r.repo.split('/')[1],r.repo,kind,r.description,kind==='Library'?Box:CodeXml,kind==='Library'?'#ac89ff':'#55c1fe','Demo',undefined,r.stars]
 })
+import extra from './moreApps.json'
+export const extras=extra.map(([name,repo,description]):Entry=>[name,repo,category(description.toLowerCase()),description,Box,'#4493f8','Latest',undefined,undefined,'https://github.com/'+repo+'/releases','Windows'])
 import listings from './platform-apps.json'
 const platformApps=listings.map((rows,i)=>rows.map((r):Entry=>{
  const original=featured.find(a=>a[1].toLowerCase()===r.repo.toLowerCase())
@@ -44,6 +46,6 @@ const platformApps=listings.map((rows,i)=>rows.map((r):Entry=>{
 export const charts=[...platformApps,devEntries]
 export const platformDate=snapshot.platformDate
 export const argus:Entry=['Argus','Ray-lea/Argus','Utilities','What made your PC freeze last night? Rewind up to 30 days and see which apps used the most CPU and memory.',Zap,'#7adfab','Latest',undefined,undefined,'https://github.com/Ray-lea/Argus/releases/latest','Windows']
-export const apps=[...new Map<string,Entry>([...platformApps.flat().reverse(),...featured,argus].map(a=>[a[1].toLowerCase(),a])).values()]
+export const apps=[...new Map<string,Entry>([...platformApps.flat().reverse(),...featured,...extras,argus].map(a=>[a[1].toLowerCase(),a])).values()]
 export const initial=Object.fromEntries(apps.map(a=>[a[1],a[7]])) as Record<string,string|undefined>
 export const date=snapshot.date

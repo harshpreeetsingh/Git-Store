@@ -2,11 +2,14 @@ const {chromium}=require("playwright"),assert=require('node:assert/strict');
 (async()=>{
 const b=await chromium.launch({channel:process.env.TEST_BROWSER || "msedge"});try{
 let p=await b.newPage();await p.goto(require("url").pathToFileURL(require("path").resolve("dist/index.html")).href);
+const ids=require('./src/winget.json')
+const available=new Set(Object.keys(ids).map(repo=>repo.toLowerCase()))
+const starred=require('./src/github.json').top.filter(r=>available.has(r.repo.toLowerCase())).length
 const navigate=name=>p.getByRole("button",{name,exact:true}).click()
 for(let w of [1280,820,390]){
 await p.setViewportSize({width:w,height:800})
 assert(await p.locator("aside").isVisible())
-for(let [name,count] of [['Libraries & Frameworks',200],['Home',5],['Most Starred',500],['Weekly',require('./src/downloads.json').weekly.rows.length],['Monthly',require('./src/downloads.json').monthly.rows.length],...['Windows','Mac','Linux','Android','iOS'].map((x,i)=>[x,200])]){
+for(let [name,count] of [['Libraries & Frameworks',200],['Home',5],['Most Starred',starred],['Weekly',require('./src/downloads.json').weekly.rows.length],['Monthly',require('./src/downloads.json').monthly.rows.length],...['Windows','Mac','Linux','Android','iOS'].map((x,i)=>[x,200])]){
 await navigate(name)
 assert.equal(await p.locator('.row').count(),count)
 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+w)
@@ -34,7 +37,7 @@ for(const [label,tag] of [['Libraries','library'],['Frameworks','framework']]){
 for(const name of ['Home','Windows','Mac','Linux','Android','iOS','Most Starred','Weekly']){
 await navigate(name)
 await p.locator('input').fill('flutter/flutter')
-assert.equal(await p.locator('.row').count(),name==='Most Starred'?1:0)
+assert.equal(await p.locator('.row').count(),name==='Home'?1:0)
 }
 const lists=require('./src/platform-apps.json')
 for(const [idx,os] of ['Windows','Mac','Linux','Android','iOS'].entries()){
@@ -43,25 +46,40 @@ for(const [idx,os] of ['Windows','Mac','Linux','Android','iOS'].entries()){
    els => els.map(el => new URL(el.href).pathname.slice(1).toLowerCase())
  )
  assert.deepEqual(links, lists[idx].map(r => r.repo.toLowerCase()), os)
- const ids=require('./src/winget.json')
- const supported=new Set(Object.keys(ids).map(k=>k.toLowerCase()))
- assert.deepEqual(await p.locator('.row').evaluateAll(rows=>rows.map(row=>row.querySelector('.install')?'Install':row.querySelector('.action')?.title)),lists[idx].map(r=>os==='Windows'&&supported.has(r.repo.toLowerCase())?'Install':r.url))
+ const packages=os==='Mac'?require('./src/mac.json'):os==='Linux'?require('./src/linux.json'):os==='Windows'?ids:{}
+ const supported=new Set(Object.keys(packages).map(k=>k.toLowerCase()))
+ assert.deepEqual(await p.locator('.row').evaluateAll(rows=>rows.map(row=>row.querySelector('.install')?'Install':row.querySelector('.action')?.title)),lists[idx].map(r=>supported.has(r.repo.toLowerCase())?'Install':r.url))
 }
 await navigate('Home')
 await navigate('Most Starred')
 const directCount=await p.locator('.row .install[aria-label]').count()
 await p.getByRole('button',{name:'Install Argus',exact:true}).first().click()
-assert.equal(await p.locator('.installHelp a[href$="-setup.exe"]').count(),2)
+assert.match(await p.locator('.installHelp code').innerText(),/Ray-lea.Argus/)
+assert.match(await p.locator('.origin').innerText(),/Argus contributors/)
 await p.keyboard.press('Escape')
-assert(directCount>0)
+assert(directCount>=180)
+for(const repo of ['fujiapple852/trippy','gaozhangmin/boxplayer','NickvisionApps/Parabolic']){
+ assert.equal(await p.locator('.row').filter({hasText:repo}).locator('.install').count(),1)
+}
+await p.getByRole('button',{name:'All repositories'}).click()
+assert.equal(await p.getByText('Install options').count(),0)
 assert.equal(await p.locator('.row .mark img').count(),500)
 await p.getByRole('button',{name:'Direct install only'}).click()
 assert.equal(await p.locator('.row').count(),directCount)
 for(const period of ['weekly','monthly']){
  await navigate(period[0].toUpperCase()+period.slice(1))
+ assert.equal(await p.locator('.row .install').count(),200)
  const rows=await p.locator('.row .name p').allTextContents()
  assert.deepEqual(rows.map(text=>Number(text.match(/([0-9,]+) downloads/)[1].replaceAll(',',''))),require('./src/downloads.json')[period].rows.map(r=>r[1]))
 }
+await navigate('Linux')
+await p.getByRole('button',{name:'Install RustDesk',exact:true}).click()
+assert.match(await p.locator('.installHelp code').innerText(),/flatpak install --user flathub com.rustdesk.RustDesk/)
+await p.keyboard.press('Escape')
+await navigate('Mac')
+await p.getByRole('button',{name:'Install Ollama',exact:true}).click()
+assert.match(await p.locator('.installHelp code').innerText(),/brew install --cask ollama-app/)
+await p.keyboard.press('Escape')
 await navigate('Home')
 const daily=await p.locator('.hero .repoLink,.mention .repoLink').evaluateAll(links=>links.map(x=>x.title))
 assert.equal(new Set(daily).size,6)
@@ -71,16 +89,16 @@ await p.locator('.mention .repoLink + .install').first().click()
 assert(await p.getByText('Install on Windows',{exact:true}).isVisible())
 assert((await p.locator('.installHelp code').innerText()).includes('--id '+require('./src/winget.json')[new URL(daily[1]).pathname.slice(1)]+' --exact'))
 await p.keyboard.press('Escape')
-assert.deepEqual(await p.locator('.hero button').allTextContents(),['GitHub','Install'])
+assert.deepEqual(await p.locator('.hero .controls button').allTextContents(),['GitHub','Install'])
 await p.locator('.hero .install').click()
 assert.equal(await p.locator('.panel a').first().getAttribute('href'),daily[0])
 await p.keyboard.press('Escape')
-await p.locator('dialog:not(.drawer)').waitFor({state:'hidden'})
+await p.locator('dialog:not(.drawer):not(.account)').waitFor({state:'hidden'})
 await p.getByRole('button',{name:'Use light theme'}).click()
 await p.reload()
 assert(await p.getByRole('button',{name:'Use dark theme'}).isVisible())
 await p.locator('nav').getByText('Utilities').click()
-await p.locator('input').fill('PowerToys')
+await p.locator('input').fill('microsoft/PowerToys')
 assert.equal(await p.locator('nav [aria-pressed=true]').innerText(),'Utilities')
 assert.equal(await p.locator('.row').count(),1)
 console.log('Passed')

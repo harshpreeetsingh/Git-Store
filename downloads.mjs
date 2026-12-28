@@ -38,26 +38,38 @@ if(process.argv.includes('--test')){
  console.log('Download chart tests passed')
  process.exit()
 }
-const repos=[...new Set([...read('src/platform-apps.json')[0].map(a=>a.repo),'Ray-lea/Argus',...Object.keys(read('src/winget.json'))])]
+const repos=read('src/tracked.json')
 const seed=process.argv[2]?read(process.argv[2]):null
 const apps={}
 for(const repo of repos){
- if(seed){if(seed[repo])apps[repo]=snapshot(seed[repo]);continue}
+ if(seed){if(seed.apps[repo])apps[repo]=seed.apps[repo];continue}
  if(!/^[\w.-]+\/[\w.-]+$/.test(repo))throw Error('Invalid repository')
- const response=await fetch('https://api.github.com/repos/'+repo+'/releases?per_page=15',{headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN},signal:AbortSignal.timeout(30000)})
- if(response.status===404)continue
- if(!response.ok)throw Error(repo+' '+response.status)
- apps[repo]=snapshot(await response.json())
+ for(let attempt=1;attempt<=3;attempt++){
+  try{
+   const response=await fetch('https://api.github.com/repos/'+repo+'/releases?per_page=15',{headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN},redirect:'manual',signal:AbortSignal.timeout(18000)})
+   if([301,302,404,410,451].includes(response.status))break
+   if(!response.ok)throw Error(repo+' '+response.status)
+   apps[repo]=snapshot(await response.json())
+   break
+  }catch(error){
+   if(attempt===3){console.warn(repo,'could not be refreshed');break}
+   await new Promise(resolve=>setTimeout(resolve,attempt*1500))
+  }
+ }
 }
 if(!seed&&Object.keys(apps).length<repos.length*.9)throw Error('Incomplete snapshot')
-const time=Date.now(),date=t=>new Date(t).toISOString().slice(0,10)
+const time=seed?.time??Date.now(),date=t=>new Date(t).toISOString().slice(0,10)
 const file=t=>'download-history/'+date(t)+'.json'
 const now={time,apps}
 const chart=days=>{
  const f=file(time-days*ms)
- return rank(now,days,fs.existsSync(f)?read(f):undefined)
+ const baseline=fs.existsSync(f)?read(f):undefined
+ const result=rank(now,days,baseline)
+ result.partial ||= Object.keys(apps).length<repos.length
+ return result
 }
 const data={date:date(time),sample:Object.keys(apps).length,weekly:chart(7),monthly:chart(30)}
+if(!seed&&fs.existsSync(file(time))&&read(file(time)).time>time)throw Error('Newer snapshot exists')
 save(file(time),now)
 save('src/downloads.json',data)
 for(const name of fs.readdirSync('download-history'))if(/^\d{4}-\d\d-\d\d\.json$/.test(name)&&name.slice(0,10)<date(time-31*ms))fs.unlinkSync('download-history/'+name)

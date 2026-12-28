@@ -28,13 +28,23 @@ Open GitStore.exe and press **Ctrl + K**. Search for **PowerToys** and check the
 - **macOS 13+** — Open the universal DMG and drag GitStore to Applications. Ad-hoc signed and unnotarized. macOS may block it.
 - **Debian and Ubuntu** — Install the DEB through your package manager with GTK 3 and WebKitGTK 4.1.
 - **Android 8+** — Open the signed APK on your device.
-- **iPhone and iPad** — Open the web app in Safari and use Share → Add to Home Screen.
+- **iPhone and iPad** — Open the web app in Safari and use Share → Add to Home Screen. The developer IPA needs your own signing and provisioning.
 - **Web** — Browse online or save the standalone HTML catalog from Releases.
 
-Direct package management is available on Windows. Other platforms provide catalog browsing and links to publishers. Weekly and monthly rankings reflect tracked GitHub installer downloads. Coverage is partial until daily baselines accumulate.
+Supported desktop apps can be installed with confirmation via WinGet on Windows, Homebrew on macOS or Flatpak on Linux with a user Flathub remote. Web and mobile builds offer browsing and install guidance. Weekly and monthly rankings reflect tracked GitHub installer downloads. Coverage is partial until daily baselines accumulate.
 
-If you used GitStore before the cross-platform launch, install the new 1.00.00 manually in a new folder because the version number was reset.
+If you used GitStore before the cross-platform launch, install 1.00.02 manually in a new folder because the version number was reset.
 
 ## Build
 
-Run `npm ci` followed by `npm run build` and `node packaging/web.mjs` to refresh the web app. The packages workflow builds the Windows EXE, Windows ZIP, Linux DEB and signed Android APK. On macOS, run `bash packaging/mac/build.sh` after the web build to create the universal DMG.
+Run `npm ci` followed by `npm run build` and `node packaging/web.mjs` to refresh the web app. The packages workflow builds the Windows EXE, Windows ZIP, Linux DEB, signed Android APK and unsigned iOS IPA. On macOS, run `bash packaging/mac/build.sh` after the web build to create the universal DMG.
+
+### Optional web accounts
+
+Enable GitHub, Google, Apple and Microsoft in a Clerk development application. Set VITE_CLERK_PUBLISHABLE_KEY in .env.local to its public pk_test_ key and restart Vite. Never include a secret key in the client. Only localhost and 127.0.0.1 use test keys. Production requires HTTPS and a separate pk_live_ configuration. Verify each provider and publish a privacy notice before launch.
+
+### Optional release signing
+
+For Windows use the Windows SDK and set GITSTORE_CERT_THUMBPRINT to the installed signing certificate thumbprint. Set GITSTORE_REQUIRE_SIGNING=1 to reject unsigned builds. On macOS set DEVELOPER_ID to the Developer ID Application identity and NOTARY_PROFILE to a notarytool keychain profile before running packaging/mac/build.sh. Without these settings Windows builds are unsigned and Mac builds are ad hoc signed.
+
+For Supabase, set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in .env.local and restart Vite. For a hosted build, set VITE_PUBLIC_AUTH_ORIGIN to the exact HTTPS origin after adding the production callback URL in Supabase. This takes precedence over Clerk. Configure each OAuth provider in Supabase with its own client credentials, allow the exact local return URL http://127.0.0.1:1420/ and register the Supabase Auth callback with each provider. The dialog shows only enabled providers. Keep all provider secrets out of Vite. Accounts are separate between services.

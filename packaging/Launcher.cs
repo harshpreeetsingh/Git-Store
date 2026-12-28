@@ -3,14 +3,14 @@ using System.IO;
 using System.IO.Compression;
 using System.Diagnostics;
 using System.Windows.Forms;
-[assembly:System.Reflection.AssemblyVersion("1.0.0.0")]
-[assembly:System.Reflection.AssemblyInformationalVersion("1.00.00")]
+[assembly:System.Reflection.AssemblyVersion("1.0.2.0")]
+[assembly:System.Reflection.AssemblyInformationalVersion("1.00.02")]
 class Launcher {
  [STAThread] static void Main(){
   try{
    string root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"GitStore","Desktop");
    Directory.CreateDirectory(root);
-   string dir=Path.Combine(root,"1.00.00-"+typeof(Launcher).Module.ModuleVersionId);
+   string dir=Path.Combine(root,"1.00.02-"+typeof(Launcher).Module.ModuleVersionId);
    if(!Directory.Exists(dir)){
     string stage=Directory.CreateDirectory(Path.Combine(root,Guid.NewGuid().ToString("N"))).FullName;
     using(var stream=typeof(Launcher).Assembly.GetManifestResourceStream("payload.zip"))
