@@ -14,7 +14,7 @@ javac -source 8 -target 8 -classpath "$jar" -d build/classes packaging/android/M
 umask 077
 trap 'rm -f build/release.p12' EXIT
 echo "$STORE" | base64 -d > build/release.p12
-apk=out/GitStore-1.00.02-Android.apk
+apk=out/GitStore-1.00.03-Android.apk
 "$tools/apksigner" sign --ks build/release.p12 --ks-pass env:PASS --out "$apk" build/aligned.apk
 "$tools/apksigner" verify --verbose --print-certs "$apk"
 rm -f "$apk.idsig"

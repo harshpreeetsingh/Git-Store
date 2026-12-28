@@ -15,8 +15,8 @@ cat > "$app/Info.plist" <<'PLIST'
 <key>CFBundleExecutable</key><string>GitStore</string>
 <key>CFBundleIdentifier</key><string>io.github.harshpreeetsingh.gitstore</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>1</string>
-<key>CFBundleShortVersionString</key><string>1.0.2</string>
+<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>1.0.3</string>
 <key>MinimumOSVersion</key><string>15.0</string>
 <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
 <key>CFBundleIconFiles</key><array><string>Icon</string></array>
@@ -25,4 +25,4 @@ cat > "$app/Info.plist" <<'PLIST'
 PLIST
 plutil -lint "$app/Info.plist"
 file "$app/GitStore"
-(cd build/ios && zip -qr GitStore-1.00.02-iOS-unsigned.ipa Payload)
+(cd build/ios && zip -qr GitStore-1.00.03-iOS-unsigned.ipa Payload)

@@ -23,8 +23,8 @@ cat > "$app/Info.plist" <<'PLIST'
 <key>CFBundleIdentifier</key><string>app.gitstore.catalog</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
-<key>CFBundleShortVersionString</key><string>1.00.02</string>
-<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>1.00.03</string>
+<key>CFBundleVersion</key><string>4</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
@@ -40,8 +40,8 @@ else
 fi
 codesign --verify --strict --verbose "$root/disk/GitStore.app"
 ln -sfn /Applications "$root/disk/Applications"
-hdiutil create -ov -volname GitStore -srcfolder "$root/disk" -format UDZO ../published/GitStore-1.00.02-macOS.dmg
-dmg=../published/GitStore-1.00.02-macOS.dmg
+hdiutil create -ov -volname GitStore -srcfolder "$root/disk" -format UDZO ../published/GitStore-1.00.03-macOS.dmg
+dmg=../published/GitStore-1.00.03-macOS.dmg
 if [ -n "${DEVELOPER_ID:-}" ]; then
   codesign --force --timestamp --sign "$DEVELOPER_ID" "$dmg"
   xcrun notarytool submit "$dmg" --keychain-profile "$NOTARY_PROFILE" --wait
