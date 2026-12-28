@@ -1,0 +1,29 @@
+name: Refresh new app discoveries
+on:
+  schedule:
+    - cron: '12 18 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: discovery-feed
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 discover.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git add docs/app/discovery.json
+          git diff --cached --quiet && exit 0
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh new GitHub app selections'
+          gh auth setup-git
+          git push origin HEAD:main
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,137 @@
+{
+  "updated": "2026-12-28T21:04:58.345293+00:00",
+  "apps": [
+    {
+      "repo": "walidboulanouar/freefall",
+      "created": "2026-12-15T00:03:35Z",
+      "stars": 46214,
+      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model."
+    },
+    {
+      "repo": "tiann/iDroid",
+      "created": "2026-12-09T12:52:57Z",
+      "stars": 22633,
+      "description": "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation."
+    },
+    {
+      "repo": "LewisOrton/tailremote",
+      "created": "2026-12-02T11:33:28Z",
+      "stars": 19333,
+      "description": "The fastest remote desktop. 0.5 MB native host (macOS · Windows · Linux), ultra-low-latency, butter smooth, over Tailscale & LAN."
+    },
+    {
+      "repo": "saadkamal/opensky",
+      "created": "2026-12-14T22:23:08Z",
+      "stars": 9451,
+      "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run "
+    },
+    {
+      "repo": "everettjf/PocketNT",
+      "created": "2026-12-26T01:02:34Z",
+      "stars": 1700,
+      "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel."
+    },
+    {
+      "repo": "zhinea/tinydroid",
+      "created": "2026-12-28T04:20:34Z",
+      "stars": 458,
+      "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser."
+    },
+    {
+      "repo": "aliumutidiz/frame-rust",
+      "created": "2026-12-13T16:05:35Z",
+      "stars": 2576,
+      "description": "Lightweight Windows 10/11 live wallpaper engine in Rust — supports Wallpaper Engine scenes, Live2D (Cubism 3/4/5), video, web & apps with low RAM/GPU usage"
+    },
+    {
+      "repo": "qybaihe/skyphone",
+      "created": "2026-12-20T16:38:28Z",
+      "stars": 1320,
+      "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and execu"
+    },
+    {
+      "repo": "rustyardorg/rustyard",
+      "created": "2026-12-14T13:17:13Z",
+      "stars": 1903,
+      "description": "Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry."
+    },
+    {
+      "repo": "web-casa/divemakeup",
+      "created": "2026-12-17T04:27:51Z",
+      "stars": 1552,
+      "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default"
+    },
+    {
+      "repo": "atomsprout/vphone-windows",
+      "created": "2026-12-06T02:37:02Z",
+      "stars": 2737,
+      "description": "Run full iOS as a windowed app on x86-64 Windows: an emulated virtual iPhone on QEMU, GPU-rendered through Vulkan."
+    },
+    {
+      "repo": "Sujalx77/Rustyrar",
+      "created": "2026-12-20T07:32:49Z",
+      "stars": 1155,
+      "description": "Fast, memory-safe, multi-threaded desktop archive manager built in Rust and Tauri v2"
+    },
+    {
+      "repo": "Rover1218/PixelPerch",
+      "created": "2026-12-07T09:36:26Z",
+      "stars": 2395,
+      "description": "A Dynamic Island and a glass dock (taskbar replacement) for Windows 11 and Windows 10, on x64 and ARM64: music, calendar, file shelf, clipboard and more. O"
+    },
+    {
+      "repo": "Angelydapeely56/Mystify",
+      "created": "2026-12-24T15:17:01Z",
+      "stars": 518,
+      "description": "Mystify is an independent Spotify desktop client for Windows, built in Rust. Customize the sidebar, create themes, follow synced lyrics, and manage your qu"
+    },
+    {
+      "repo": "daedlock/hyperbox",
+      "created": "2026-11-29T16:27:56Z",
+      "stars": 2565,
+      "description": "Hyper fast email client for the modern human, written in Rust. Linux, macOS and Windows."
+    },
+    {
+      "repo": "starixs/StarDive",
+      "created": "2026-12-16T02:20:42Z",
+      "stars": 1131,
+      "description": "Open-source alternative to OpenAI Skydive for macOS & Windows. Native voice & screen AI agent with background AX, Agent Island, Ollama & MCP. 语音控电脑"
+    },
+    {
+      "repo": "shellus/phonelink",
+      "created": "2026-12-18T23:54:43Z",
+      "stars": 833,
+      "description": "把备用安卓机变成主力机里的第二部手机：客户端锁屏来电与网页双向通话、收发短信、远程切换 eSIM。Self-hosted Android calls, SMS & eSIM switching over WebRTC."
+    },
+    {
+      "repo": "ShintoKosei/Opusetta",
+      "created": "2026-12-11T22:53:47Z",
+      "stars": 1316,
+      "description": "LSPosed (API 102) Device Region & Environment Guard Module for Android"
+    },
+    {
+      "repo": "TargetZero1/paperbat",
+      "created": "2026-12-09T19:52:19Z",
+      "stars": 1326,
+      "description": "Free, offline PDF editor built in pure Rust. 6.3 MB desktop app (Tauri + Leptos WASM), 36-command CLI, and 23-tool sandboxed MCP server."
+    },
+    {
+      "repo": "Valen-Team/open-skydive",
+      "created": "2026-12-15T05:01:15Z",
+      "stars": 844,
+      "description": "Open-source, cross-platform alternative to OpenAI Skydive for macOS, Windows and Linux. Steer and annotate your desktop by voice or text with local ASR, OC"
+    },
+    {
+      "repo": "VRonGitHub/RustCord",
+      "created": "2026-12-02T18:00:25Z",
+      "stars": 1487,
+      "description": "Lightweight native Discord client for Windows, Linux and macOS, written in Rust. No Electron, no browser engine."
+    },
+    {
+      "repo": "HyunSeob/droidpod",
+      "created": "2026-12-10T03:10:12Z",
+      "stars": 1090,
+      "description": "Give your AI agent a real phone. Turn a spare Android into a remote MCP server — one APK, no PC, no root."
+    }
+  ]
+}

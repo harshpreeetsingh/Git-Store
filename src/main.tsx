@@ -9,7 +9,7 @@ import {useState,useRef,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Chip} from "./Chip"
 import {Download,Sun,Moon,ExternalLink,Info,Star,Blocks,House,TrendingUp,Flame,PackageCheck,RefreshCw,Search,ArrowRight,RotateCcw,Check,X} from 'lucide-react'
-import {argus,developerDate,charts,platformDate,top,featured,date,apps,weekly,type Entry} from './catalog'
+import {developerDate,charts,platformDate,top,featured,date,apps,weekly,type Entry} from './catalog'
 import './style.css'
 import {Trending} from './TrendingView'
 
@@ -86,6 +86,10 @@ function App(){
  const source=platform?charts[page-5]:page===1?top:downloadPage?downloads.rows:page===3?installed:page===4?updates:page===0&&q?allApps:apps
  const visible=source.filter(a=>(!direct||!!plan(a))&&(cat==='All'||(developer?(a[2]==='Both'||a[2]===(cat==='Libraries'?'Library':'Framework')):cat===a[2]))&&a.slice(0,4).join(' ').toLowerCase().includes(q))
  const home=!q&&!page&&cat==='All'
+ function creator(a:Entry){
+  const owner=a[1].split('/')[0]
+  return <a href={'https://github.com/'+owner} target="_blank" rel="noreferrer">{owner}</a>
+ }
  function mark(a:Entry){
   return <button aria-label={"Details for "+a[0]} onClick={()=>show(a)} className="mark"><AppIcon key={a[1]} app={a}/></button>
  }
@@ -109,8 +113,9 @@ function App(){
    if(page===3||page===4)return install
    return <div className="appActions">{github}{install}</div>
   }
-  if(downloadPage||(home&&downloads.count(a)&&!url&&!inDialog))return <div className="appActions">{github}<button className="repoLink" onClick={()=>window.open("https://github.com/"+a[1]+"/releases","_blank","noopener,noreferrer")}>Releases<ExternalLink size={13}/></button></div>
+  if(downloadPage)return <div className="appActions">{github}<button className="repoLink" onClick={()=>window.open("https://github.com/"+a[1]+"/releases","_blank","noopener,noreferrer")}>Releases<ExternalLink size={13}/></button></div>
   if(url)return <button className="action" title={url} onClick={()=>window.open(url,"_blank","noopener,noreferrer")}>{a[10]==='iOS'?'App Store':a[10]==='Android'?'F-Droid':a[10]==='Mac'?'Homebrew':'Releases'}<ExternalLink size={13}/></button>
+  if([spotlight,...mentions].some(item=>item?.[1]===a[1]))return <div className="appActions">{github}<button className="repoLink" onClick={()=>window.open('https://github.com/'+a[1]+'/releases','_blank','noopener,noreferrer')}>Releases<ExternalLink size={13}/></button></div>
   return github
  }
  const wordmark=<strong><img className="brand" src={brand} alt=""/>GitStore</strong>
@@ -129,30 +134,33 @@ function App(){
  {(page===3||page===4)&&<p>{bridge?'Showing supported GitStore apps detected by WinGet.':'Open GitStore.exe to manage your Windows apps.'}</p>}
  {(page<3||downloadPage||platform||q)?<nav>{(page===1||downloadPage||page>=5&&page<=7||page===0&&!!q)&&<button aria-pressed={direct} onClick={()=>setDirect(!direct)}><Download size={14}/>Direct install only</button>}{page===1&&<button aria-pressed={!direct} onClick={()=>setDirect(false)}>All repositories</button>}{(developer?["All","Libraries","Frameworks"]:platform?categories.filter(c=>c==="All"||source.some(a=>a[2]===c)):categories).map(c=><button key={c} aria-pressed={cat===c} onClick={()=>filter(c)}>{c}</button>)}</nav>:null}
  {home&&<>
+ {spotlight&&<>
  <section className="hero">
  <Chip app={spotlight}/>
  <div className="feature"><small><Star aria-hidden="true" size={21} fill="currentColor"/> App of the day</small>
- <h2><button className="heroName" onClick={()=>show(spotlight)}>{spotlight[0]}</button></h2><p>{spotlight[3]}</p>{spotlight===argus&&<div className="surge"><Star size={14}/>11,333 stars this week on GitHub</div>}
+ <h2><button className="heroName" onClick={()=>show(spotlight)}>{spotlight[0]}</button></h2><p>{spotlight[3]}</p><div className="surge">By {creator(spotlight)} · ★ {spotlight[8]?.toLocaleString("en-US")} · Created in the last 30 days</div>
  <div className="controls">{action(spotlight)}</div></div>
  </section>
+ {mentions.length>0&&<>
  <div className="heading"><h3>Special mentions</h3></div>
  <section className="mentions" aria-label="Special mentions">{mentions.map(a=><div className="mention" key={a[1]}>
- {mark(a)}<div className="name"><h4><button onClick={()=>show(a)}>{a[0]}</button></h4><p>{a[3]}</p></div>{action(a)}
- </div>)}</section>
+ {mark(a)}<div className="name"><h4><button onClick={()=>show(a)}>{a[0]}</button></h4><p>{a[3]}</p><div className="maker">By {creator(a)} · ★ {a[8]?.toLocaleString("en-US")}</div></div>{action(a)}
+ </div>)}</section></>}
+ </>}
  <div className="heading"><h3>Essential tools</h3><button onClick={()=>go(5)}>Windows apps <ArrowRight size={15}/></button></div>
  <section className="cards">{[featured[0],featured[2],featured[3]].map(a=><div className="card" key={a[1]}>
  <div className="summary">{mark(a)}<div><h4><button onClick={()=>show(a)}>{a[0]}</button></h4><span>{a[2]}</span></div></div>
  <p>{a[3]}</p><div className="controls">{action(a)}<button onClick={()=>show(a)} aria-label={'More about '+a[0]}><Info size={17}/></button></div></div>)}</section>
- <div className="heading"><h3>Weekly chart <span className="count">Installer downloads · {downloads.date}{downloads.partial?" · Partial":""}</span></h3><button onClick={()=>go(2)}>View all <ArrowRight size={15}/></button></div></>}
+ </>}
  {developer&&<p>{visible.length} of 200 repositories · Ranked by GitHub stars · {developerDate}</p>}
  {platform&&!developer&&<p>{visible.length} of {source.length} projects {page===5&&bridge?'· '+source.filter(a=>idOf(a)).length+' with WinGet ':''}· Ranked by GitHub star events through Dec 15, 2026</p>}
  {!q&&page===1&&<p>{direct?target+" · "+visible.length+" installable apps":source.length+" Windows repositories"} · Ranked by stars · {date}</p>}
  {downloadPage&&<p>Windows installer downloads on GitHub · Last {page===12?30:7} days · {downloads.date} UTC · {source.length} ranked from {downloads.sample} tracked repositories{downloads.partial&&<><br/>Partial counts · Older installers without a baseline are excluded.</>}</p>}
- {(home?downloads.rows.slice(0,5):visible).map(a=><div className="row" key={a[1]}>
- {(developer||!q)&&(home||page===1||downloadPage||platform)&&<em>{(developer||direct?visible:home?downloads.rows:source).indexOf(a)+1}</em>}
- {mark(a)}<div className="name"><h4><a href={"https://github.com/"+a[1]} target="_blank" rel="noreferrer" title={'View '+a[0]} onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();show(a)}}}>{a[0]}</a></h4><p>{home||downloadPage?"↓ "+downloads.count(a)+" downloads · "+a[1]:a[1]}{home||downloadPage?"":a[9]?" · "+a[8]?.toLocaleString("en-US")+" star events"+(platform?"":" · "+a[10]):a[8]!=null?" · ★ "+a[8].toLocaleString("en-US"):""}</p></div>
+ {!home&&visible.map(a=><div className="row" key={a[1]}>
+ {(developer||!q)&&(page===1||downloadPage||platform)&&<em>{(developer||direct?visible:source).indexOf(a)+1}</em>}
+ {mark(a)}<div className="name"><h4><a href={"https://github.com/"+a[1]} target="_blank" rel="noreferrer" title={'View '+a[0]} onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();show(a)}}}>{a[0]}</a></h4><p>{downloadPage?"↓ "+downloads.count(a)+" downloads · "+a[1]:a[1]}{downloadPage?"":a[9]?" · "+a[8]?.toLocaleString("en-US")+" star events"+(platform?"":" · "+a[10]):a[8]!=null?" · ★ "+a[8].toLocaleString("en-US"):""}</p></div>
  <span>{!q&&(page===3||page===4)?state[idOf(a)].filter(Boolean).join(' → '):a[2]}</span>{page===3&&bridge?<div className="manage">{state[idOf(a)][1]&&action(a)}<button className="action remove" disabled={working||!ready} title={idOf(a)} aria-label={'Uninstall '+a[0]} onClick={()=>request('uninstall '+idOf(a))}>Uninstall</button></div>:action(a)}</div>)}
- {!visible.length&&<section className="empty">{!q&&(page===3||page===4)?(!bridge?'Windows desktop only':working?'Checking WinGet…':!ready?'Refresh the library to retry.':page===4?'No available updates for supported apps.':'No supported apps detected.'):<>No matching apps.<button onClick={()=>go(page)}>Clear filters</button></>}</section>}
+ {!home&&!visible.length&&<section className="empty">{!q&&(page===3||page===4)?(!bridge?'Windows desktop only':working?'Checking WinGet…':!ready?'Refresh the library to retry.':page===4?'No available updates for supported apps.':'No supported apps detected.'):<>No matching apps.<button onClick={()=>go(page)}>Clear filters</button></>}</section>}
  </article>}</main>
  <dialog ref={modal} aria-labelledby="app-name" onClose={()=>{show(undefined);setCopyStatus('Copy command')}} onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
  {details&&<div className="panel">

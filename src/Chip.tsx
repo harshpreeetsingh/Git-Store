@@ -1,6 +1,6 @@
 import type {Entry} from './catalog'
-import {logo} from './logos'
+import {AppIcon} from './AppProfile'
 
 export function Chip({app}:{app:Entry}){
- return <div className="chip" aria-hidden="true"><img src={logo(app[1])} alt=""/></div>
+ return <div className="chip" aria-hidden="true"><AppIcon key={app[1]} app={app}/></div>
 }

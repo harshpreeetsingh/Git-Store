@@ -48,3 +48,9 @@ Enable GitHub, Google, Apple and Microsoft in a Clerk development application. S
 For Windows use the Windows SDK and set GITSTORE_CERT_THUMBPRINT to the installed signing certificate thumbprint. Set GITSTORE_REQUIRE_SIGNING=1 to reject unsigned builds. On macOS set DEVELOPER_ID to the Developer ID Application identity and NOTARY_PROFILE to a notarytool keychain profile before running packaging/mac/build.sh. Without these settings Windows builds are unsigned and Mac builds are ad hoc signed.
 
 For Supabase, set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in .env.local and restart Vite. For a hosted build, set VITE_PUBLIC_AUTH_ORIGIN to the exact HTTPS origin after adding the production callback URL in Supabase. This takes precedence over Clerk. Configure each OAuth provider in Supabase with its own client credentials, allow the exact local return URL http://127.0.0.1:1420/ and register the Supabase Auth callback with each provider. The dialog shows only enabled providers. Keep all provider secrets out of Vite. Accounts are separate between services.
+
+### How daily discovery works
+
+App of the day and Special mentions highlight up to six different GitHub owners. The scheduled search looks for original repositories created in the past 30 days with at least 100 stars, five forks, license metadata and a published app package. Creation date describes the repository. It cannot establish how long the author has been developing software.
+
+Ranking starts with stars divided by days since creation plus two. When consecutive snapshots are available, recent daily star growth gets 65% of the weight. The lead rotates among the top five. Expired entries drop out even offline. A listing is not a security review. The discovery feed cannot add installer commands or package IDs.

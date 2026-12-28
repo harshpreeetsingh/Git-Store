@@ -1,7 +1,10 @@
 const {chromium}=require("playwright"),assert=require('node:assert/strict');
 (async()=>{
 const b=await chromium.launch({channel:process.env.TEST_BROWSER || "msedge"});try{
-let p=await b.newPage();await p.goto(require("url").pathToFileURL(require("path").resolve("dist/index.html")).href);
+let p=await b.newPage()
+await p.clock.setFixedTime(new Date(require('./docs/app/discovery.json').updated))
+await p.route('**/discovery.json',route=>route.abort())
+await p.goto(require("url").pathToFileURL(require("path").resolve("dist/index.html")).href);
 const ids=require('./src/winget.json')
 const available=new Set(Object.keys(ids).map(repo=>repo.toLowerCase()))
 const starred=require('./src/github.json').top.filter(r=>available.has(r.repo.toLowerCase())).length
@@ -9,11 +12,11 @@ const navigate=name=>p.getByRole("button",{name,exact:true}).click()
 for(let w of [1280,820,390]){
 await p.setViewportSize({width:w,height:800})
 assert(await p.locator("aside").isVisible())
-for(let [name,count] of [['Libraries & Frameworks',200],['Home',5],['Most Starred',starred],['Weekly',require('./src/downloads.json').weekly.rows.length],['Monthly',require('./src/downloads.json').monthly.rows.length],...['Windows','Mac','Linux','Android','iOS'].map((x,i)=>[x,200])]){
+for(let [name,count] of [['Libraries & Frameworks',200],['Home',0],['Most Starred',starred],['Weekly',require('./src/downloads.json').weekly.rows.length],['Monthly',require('./src/downloads.json').monthly.rows.length],...['Windows','Mac','Linux','Android','iOS'].map((x,i)=>[x,200])]){
 await navigate(name)
 assert.equal(await p.locator('.row').count(),count)
 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+w)
-assert.match(await p.locator('.row a').first().getAttribute('href'),/^https:\/\/github.com\//)
+if(count)assert.match(await p.locator('.row a').first().getAttribute('href'),/^https:\/\/github.com\//)
 }}
 await navigate("Home");await p.locator('input').fill("microsoft/PowerToys");assert.equal(await p.locator('.row').count(),1)
 for(const shortcut of ['Control+k','Meta+k']){
@@ -23,7 +26,7 @@ for(const shortcut of ['Control+k','Meta+k']){
 }
 await p.keyboard.press('Escape')
 assert.equal(await p.locator('input').inputValue(),'')
-assert.equal(await p.locator('.row').count(),5)
+assert.equal(await p.locator('.row').count(),0)
 await navigate('Libraries & Frameworks')
 for(const [label,tag] of [['Libraries','library'],['Frameworks','framework']]){
  await p.getByRole('button',{name:label,exact:true}).click()
@@ -83,14 +86,11 @@ await p.keyboard.press('Escape')
 await navigate('Home')
 const daily=await p.locator('.hero .repoLink,.mention .repoLink').evaluateAll(links=>links.map(x=>x.title))
 assert.equal(new Set(daily).size,6)
-assert.equal(await p.locator('.mention .install').count(),5)
+assert.equal(await p.locator('.mention .maker').count(),5)
+assert.equal(await p.getByText(/Weekly chart/).count(),0)
 assert.equal(await p.locator('.mention em').count(),0)
-await p.locator('.mention .repoLink + .install').first().click()
-assert(await p.getByText('Install on Windows',{exact:true}).isVisible())
-assert((await p.locator('.installHelp code').innerText()).includes('--id '+require('./src/winget.json')[new URL(daily[1]).pathname.slice(1)]+' --exact'))
-await p.keyboard.press('Escape')
-assert.deepEqual(await p.locator('.hero .controls button').allTextContents(),['GitHub','Install'])
-await p.locator('.hero .install').click()
+assert.equal(await p.locator('.mention .appActions').count(),5)
+await p.locator('.heroName').click()
 assert.equal(await p.locator('.panel a').first().getAttribute('href'),daily[0])
 await p.keyboard.press('Escape')
 await p.locator('dialog:not(.drawer):not(.account)').waitFor({state:'hidden'})
