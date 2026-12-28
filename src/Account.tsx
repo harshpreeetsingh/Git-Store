@@ -50,6 +50,7 @@ function SupabaseAccount({auth}:{auth:InstanceType<typeof AuthClient>}){
  {providers.map(([provider,name,Logo])=>available[provider]===true&&<button key={provider} disabled={busy} onClick={()=>run(()=>auth.signInWithOAuth({provider,options:{redirectTo:location.origin+location.pathname,scopes:provider==='azure'?'email':undefined}}))}><Logo size={20}/>Continue with {name}</button>)}
  {!providers.some(([id])=>available[id])&&!error&&<p>No sign-in providers available yet.</p>}
  <p>GitStore uses Supabase to store your account ID, email and shared profile details. Your session stays in this tab.</p></>}
+ {!local&&<p><a href="../privacy.html" target="_blank" rel="noopener noreferrer" style={{color:"#58a6ff"}}>Privacy and account deletion</a></p>}
  {error&&<p role="alert">{error}</p>}
  </dialog></>
 }
