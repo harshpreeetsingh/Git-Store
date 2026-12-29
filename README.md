@@ -56,3 +56,7 @@ App of the day and Special mentions highlight up to six different GitHub owners.
 Ranking starts with stars divided by days since creation plus two. When consecutive snapshots are available, recent daily star growth gets 65% of the weight. The lead rotates among the top five. Expired entries drop out even offline. A listing is not a security review. The discovery feed cannot add installer commands or package IDs.
 
 Most Starred, Libraries & Frameworks and platform lists sort the tracked catalog by current GitHub star totals. The daily workflow updates counts without changing the catalog or the approved install mappings. Repositories missing a count appear last. Weekly and monthly download charts use the separate daily installer snapshot job. Local app management appears only in clients with a working library bridge.
+
+## Community
+
+[Join the Discord](https://discord.gg/yzRuSd8bgT) for setup help, troubleshooting and ideas. Mention **Git-Store** in **#app-support**. Use GitHub Issues for reproducible bugs and report security concerns privately.
