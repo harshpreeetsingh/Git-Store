@@ -1,157 +1,158 @@
 {
-  "updated": "2026-12-30T23:38:17.151068+00:00",
+  "updated": "2026-12-31T23:36:37.852527+00:00",
   "apps": [
     {
       "repo": "walidboulanouar/freefall",
       "created": "2026-12-15T00:03:35Z",
-      "stars": 47742,
+      "stars": 48275,
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-      "growth": 730
+      "growth": 534
     },
     {
       "repo": "tiann/iDroid",
       "created": "2026-12-09T12:52:57Z",
-      "stars": 24099,
+      "stars": 24832,
       "description": "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.",
-      "growth": 764
+      "growth": 734
     },
     {
       "repo": "zhinea/tinydroid",
       "created": "2026-12-28T04:20:34Z",
-      "stars": 3622,
+      "stars": 4357,
       "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.",
-      "growth": 1408
+      "growth": 736
     },
     {
       "repo": "LewisOrton/tailremote",
       "created": "2026-12-02T11:33:28Z",
-      "stars": 20497,
+      "stars": 20859,
       "description": "The fastest remote desktop. 0.5 MB native host (macOS · Windows · Linux), ultra-low-latency, butter smooth, over Tailscale & LAN.",
-      "growth": 561
-    },
-    {
-      "repo": "saadkamal/opensky",
-      "created": "2026-12-14T22:23:08Z",
-      "stars": 9952,
-      "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run ",
-      "growth": 232
+      "growth": 362
     },
     {
       "repo": "everettjf/PocketNT",
       "created": "2026-12-26T01:02:34Z",
-      "stars": 3322,
+      "stars": 4285,
       "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel.",
-      "growth": 944
+      "growth": 964
+    },
+    {
+      "repo": "saadkamal/opensky",
+      "created": "2026-12-14T22:23:08Z",
+      "stars": 10139,
+      "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run ",
+      "growth": 187
+    },
+    {
+      "repo": "AffPapa/Kaban",
+      "created": "2026-12-30T10:28:40Z",
+      "stars": 1091,
+      "description": "Kaban: Browser & Workspace — a Mac browser on WebKit where every window is a separate profile with its own cookies, proxy and passwords. Documents, spreads"
     },
     {
       "repo": "anomalyco/switchblade",
       "created": "2026-12-28T21:47:40Z",
-      "stars": 864,
+      "stars": 1106,
       "description": "A native keyboard launcher for macOS, Windows, and Linux, written in Blood.",
-      "growth": 324
+      "growth": 242
     },
     {
       "repo": "AliSharjeell/BUADive",
       "created": "2026-12-25T15:26:17Z",
-      "stars": 1296,
+      "stars": 1444,
       "description": "Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
-      "growth": 311
+      "growth": 148
     },
     {
       "repo": "aliumutidiz/frame-rust",
       "created": "2026-12-13T16:05:35Z",
-      "stars": 2801,
+      "stars": 2876,
       "description": "Lightweight Windows 10/11 live wallpaper engine in Rust — supports Wallpaper Engine scenes, Live2D (Cubism 3/4/5), video, web & apps with low RAM/GPU usage",
-      "growth": 93
+      "growth": 75
     },
     {
       "repo": "Rover1218/PixelPerch",
       "created": "2026-12-07T09:36:26Z",
-      "stars": 3127,
+      "stars": 3249,
       "description": "A Dynamic Island and a glass dock (taskbar replacement) for Windows 11 and Windows 10, on x64 and ARM64: music, calendar, file shelf, clipboard and more. O",
-      "growth": 255
-    },
-    {
-      "repo": "perfree/deskglaze",
-      "created": "2026-12-24T02:22:39Z",
-      "stars": 1001,
-      "description": "DeskGlaze 琉璃桌面 · 为 Windows 10/11 添加可定制的 Dock 和顶栏，支持灵动岛、桌面小组件、主题和插件，可保留系统任务栏。 | A customizable Dock and top bar for Windows 10/11, built with Rust and Win32"
-    },
-    {
-      "repo": "rustyardorg/rustyard",
-      "created": "2026-12-14T13:17:13Z",
-      "stars": 2071,
-      "description": "Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry.",
-      "growth": 76
-    },
-    {
-      "repo": "qybaihe/skyphone",
-      "created": "2026-12-20T16:38:28Z",
-      "stars": 1375,
-      "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and execu",
-      "growth": 21
-    },
-    {
-      "repo": "atomsprout/vphone-windows",
-      "created": "2026-12-06T02:37:02Z",
-      "stars": 2798,
-      "description": "Run full iOS as a windowed app on x86-64 Windows: an emulated virtual iPhone on QEMU, GPU-rendered through Vulkan.",
-      "growth": 22
-    },
-    {
-      "repo": "web-casa/divemakeup",
-      "created": "2026-12-17T04:27:51Z",
-      "stars": 1607,
-      "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default",
-      "growth": 17
-    },
-    {
-      "repo": "Sujalx77/Rustyrar",
-      "created": "2026-12-20T07:32:49Z",
-      "stars": 1236,
-      "description": "Fast, memory-safe, multi-threaded desktop archive manager built in Rust and Tauri v2",
-      "growth": 23
-    },
-    {
-      "repo": "Angelydapeely56/Mystify",
-      "created": "2026-12-24T15:17:01Z",
-      "stars": 770,
-      "description": "Mystify is an independent Spotify desktop client for Windows, built in Rust. Customize the sidebar, create themes, follow synced lyrics, and manage your qu",
-      "growth": 144
+      "growth": 122
     },
     {
       "repo": "thumanggors/cancut",
       "created": "2026-12-28T04:40:20Z",
-      "stars": 433,
-      "description": "Editor video open source untuk Windows dan Android, tanpa watermark | Free video editor in Rust"
+      "stars": 653,
+      "description": "Editor video open source untuk Windows dan Android, tanpa watermark | Free video editor in Rust",
+      "growth": 220
+    },
+    {
+      "repo": "perfree/deskglaze",
+      "created": "2026-12-24T02:22:39Z",
+      "stars": 1109,
+      "description": "DeskGlaze 琉璃桌面 · 为 Windows 10/11 添加可定制的 Dock 和顶栏，支持灵动岛、桌面小组件、主题和插件，可保留系统任务栏。 | A customizable Dock and top bar for Windows 10/11, built with Rust and Win32",
+      "growth": 108
+    },
+    {
+      "repo": "rustyardorg/rustyard",
+      "created": "2026-12-14T13:17:13Z",
+      "stars": 2161,
+      "description": "Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry.",
+      "growth": 90
+    },
+    {
+      "repo": "qybaihe/skyphone",
+      "created": "2026-12-20T16:38:28Z",
+      "stars": 1395,
+      "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and execu",
+      "growth": 20
+    },
+    {
+      "repo": "atomsprout/vphone-windows",
+      "created": "2026-12-06T02:37:02Z",
+      "stars": 2814,
+      "description": "Run full iOS as a windowed app on x86-64 Windows: an emulated virtual iPhone on QEMU, GPU-rendered through Vulkan.",
+      "growth": 16
+    },
+    {
+      "repo": "web-casa/divemakeup",
+      "created": "2026-12-17T04:27:51Z",
+      "stars": 1616,
+      "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default",
+      "growth": 9
+    },
+    {
+      "repo": "Sujalx77/Rustyrar",
+      "created": "2026-12-20T07:32:49Z",
+      "stars": 1279,
+      "description": "Fast, memory-safe, multi-threaded desktop archive manager built in Rust and Tauri v2",
+      "growth": 43
+    },
+    {
+      "repo": "Angelydapeely56/Mystify",
+      "created": "2026-12-24T15:17:01Z",
+      "stars": 855,
+      "description": "Mystify is an independent Spotify desktop client for Windows, built in Rust. Customize the sidebar, create themes, follow synced lyrics, and manage your qu",
+      "growth": 85
     },
     {
       "repo": "starixs/StarDive",
       "created": "2026-12-16T02:20:42Z",
-      "stars": 1521,
+      "stars": 1592,
       "description": "Open-source OpenAI Skydive & Freefall alternative for macOS & Windows.",
-      "growth": 96
+      "growth": 71
     },
     {
       "repo": "awesamarth/bloodify",
       "created": "2026-12-27T18:08:59Z",
-      "stars": 416,
+      "stars": 444,
       "description": "Spotify, rebuilt from scratch in Blood. A 7 MB player for the Mac. Unofficial.",
-      "growth": 54
+      "growth": 28
     },
     {
       "repo": "zidhuship/silvex",
       "created": "2026-12-23T07:20:41Z",
-      "stars": 742,
+      "stars": 754,
       "description": "macOS game launcher for Apple Silicon, with its own open-source engine. Play the games you own on your Mac.",
-      "growth": 19
-    },
-    {
-      "repo": "parthkhxndelwal/whats-rs",
-      "created": "2026-12-25T09:10:35Z",
-      "stars": 525,
-      "description": "WhatsApp, how it's supposed to be! Unofficial, independent desktop client for WhatsApp, built in Rust",
-      "growth": 75
+      "growth": 12
     }
   ]
 }
