@@ -29,7 +29,6 @@ function entry(r:typeof snapshot.top[number]):Entry{
 }
 export const top=snapshot.top.map(entry),weekly=snapshot.week.map(entry)
 import developer from './developer.json'
-export const developerDate=developer.date
 const devEntries=developer.rows.map((r):Entry=>{
  const tags=r.tags.split(' ')
  const kind=tags.includes('library')?(tags.includes('framework')?'Both':'Library'):'Framework'
@@ -44,8 +43,5 @@ const platformApps=listings.map((rows,i)=>rows.map((r):Entry=>{
  return [r.name,r.repo,r.category,r.description,style?.[4]??Box,style?.[5]??'#55c1fe',original?.[6]??'Demo',original?.[7],r.events,r.url,['Windows','Mac','Linux','Android','iOS'][i]]
 }))
 export const charts=[...platformApps,devEntries]
-export const platformDate=snapshot.platformDate
 export const argus:Entry=['Argus','Ray-lea/Argus','Utilities','What made your PC freeze last night? Rewind up to 30 days and see which apps used the most CPU and memory.',Zap,'#7adfab','Latest',undefined,undefined,'https://github.com/Ray-lea/Argus/releases/latest','Windows']
 export const apps=[...new Map<string,Entry>([...platformApps.flat().reverse(),...featured,...extras,argus].map(a=>[a[1].toLowerCase(),a])).values()]
-export const initial=Object.fromEntries(apps.map(a=>[a[1],a[7]])) as Record<string,string|undefined>
-export const date=snapshot.date

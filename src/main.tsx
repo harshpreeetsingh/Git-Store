@@ -6,6 +6,8 @@ import {useDaily} from "./daily"
 import brand from "../src-tauri/icons/icon.png?inline"
 import {AppIcon,AppProfile} from './AppProfile'
 import {desktopOS,idOf,planFor,nativeInstall,type Platform} from './installs'
+import {matchesQuery,queryTokens,searchScore} from './search'
+import {failureHint,installHelp} from './hints'
 import {useState,useRef,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Chip} from "./Chip"
@@ -38,6 +40,8 @@ const managed=[...new Map(allApps.filter(a=>idOf(a)).map(a=>[idOf(a),a])).values
 function App(){
  const [page,setPage]=useState(location.hash==="#trending"?11:0), [query,search]=useState(''), [cat,filter]=useState('All')
  const [direct,setDirect]=useState(false)
+ const [welcome,setWelcome]=useState(()=>{try{return localStorage.getItem('gitstore.welcome')!=='1'}catch{return true}})
+ const shortcut=typeof navigator!=='undefined'&&/Mac|iPhone|iPad|iPod/.test(navigator.platform||navigator.userAgent)?'⌘ K':'Ctrl K'
  const [spotlight,...mentions]=useDaily()
  const [details,show]=useState<Entry>()
  const modal=useRef<HTMLDialogElement>(null)
@@ -77,7 +81,7 @@ function App(){
  function go(i:number){if(location.hash==="#trending"&&location.protocol!=="file:")history.replaceState(null,"",location.pathname+location.search);setDirect(i===1);setPage(i);filter('All');search('');window.scrollTo(0,0)}
  const installed=managed.filter(a=>state[idOf(a)])
  const updates=installed.filter(a=>state[idOf(a)][1])
- const q=query.trim().toLowerCase()
+ const q=queryTokens(query).join(' ')
  const developer=page===10
  const platform=page>=5&&page<=10
  const downloads=useDownloads(page===12)
@@ -86,7 +90,7 @@ function App(){
  const plan=(a:Entry)=>developer?undefined:planFor(a,target)
  const rank=useRankings()
  const source=platform?rank(charts[page-5]):page===1?rank(top):downloadPage?downloads.rows:page===3?installed:page===4?updates:page===0&&q?allApps:apps
- const visible=source.filter(a=>(!direct||!!plan(a))&&(cat==='All'||(developer?(a[2]==='Both'||a[2]===(cat==='Libraries'?'Library':'Framework')):cat===a[2]))&&a.slice(0,4).join(' ').toLowerCase().includes(q))
+ const visible=source.filter(a=>(!direct||!!plan(a))&&(cat==='All'||(developer?(a[2]==='Both'||a[2]===(cat==='Libraries'?'Library':'Framework')):cat===a[2]))&&matchesQuery(a,q)).sort((a,b)=>q?searchScore(a,q)-searchScore(b,q):0)
  const home=!q&&!page&&cat==='All'
  function creator(a:Entry){
   const owner=a[1].split('/')[0]
@@ -127,7 +131,7 @@ function App(){
  <button aria-label={p} aria-current={page===i?'page':undefined} onClick={()=>go(i)}><Icon size={18}/>{i===10?<span className="devTitle">{p}</span>:p}{i===4&&updates.length>0&&<b>{updates.length}</b>}</button></div>})}
  <footer>{bridge&&self&&<div className="self"><p title={self.status}>GitStore {self.current}</p><button disabled={working||self.checking} title={self.status} onClick={()=>bridge.postMessage("self-check")}>{self.checking?"Checking…":self.status.startsWith("Check failed")?"Retry update check":"Check for updates"}</button></div>}{bridge&&<button disabled={working} onClick={()=>request('scan')}><RotateCcw size={16}/>{working?'Working…':'Refresh library'}</button>}</footer></aside>
  return <>
- <header>{wordmark}<label><Search size={18}/><input ref={input} placeholder={(page===11||platform||page===1||downloadPage)?"Search "+pages[page]+"…":"Search apps, repositories…"} aria-label={(page===11||platform||page===1||downloadPage)?"Search "+pages[page]:"Search all apps"} value={query} onChange={e=>search(e.target.value)} onKeyDown={e=>{if(e.key==='Escape')search('')}}/>{query?<button aria-label="Clear search" onClick={()=>search('')}><X size={16}/></button>:<kbd>Ctrl K</kbd>}</label><span className="demo">{bridge?(working?'Working…':ready?'WinGet · '+installed.length+' installed':'WinGet unavailable'):'GitStore · 1.00.03'}</span><Account/><button className="theme" aria-label={light?'Use dark theme':'Use light theme'} onClick={()=>setLight(!light)}>{light?<Moon size={18}/>:<Sun size={18}/>}</button></header>
+ <header>{wordmark}<label><Search size={18}/><input ref={input} placeholder={(page===11||platform||page===1||downloadPage)?"Search "+pages[page]+"…":"Search apps, repositories…"} aria-label={(page===11||platform||page===1||downloadPage)?"Search "+pages[page]:"Search all apps"} value={query} onChange={e=>search(e.target.value)} onKeyDown={e=>{if(e.key==='Escape')search('')}}/>{query.trim()?<button aria-label="Clear search" onClick={()=>search('')}><X size={16}/></button>:<kbd>{shortcut}</kbd>}</label><span className="demo">{bridge?(working?'Working…':ready?'WinGet · '+installed.length+' installed':'WinGet unavailable'):'GitStore · 1.00.03'}</span><Account/><button className="theme" aria-label={light?'Use dark theme':'Use light theme'} onClick={()=>setLight(!light)}>{light?<Moon size={18}/>:<Sun size={18}/>}</button></header>
  {navigation}
  <main>
  {page===11?<Trending query={query} actions={repo=>{const a=allApps.find(x=>x[1].toLowerCase()===repo.toLowerCase());return a&&plan(a)?action(a):null}}/>:<article>{bridge&&self?.available&&<div className="heading offer"><strong>GitStore {self.available} available</strong><button className="primary" disabled={working||self.checking} onClick={()=>bridge.postMessage("self-install")}>Update &amp; restart</button></div>}<div className="heading"><h1>{q&&!platform&&page!==1&&!downloadPage?'Search results':page===0?'Discover':pages[page]}</h1>{(q||cat!=='All')&&<span className="count">{visible.length} results</span>}
@@ -135,6 +139,11 @@ function App(){
  {page===4&&self&&<p>GitStore {self.current} · {self.status}</p>}
  {(page<3||downloadPage||platform||q)?<nav>{(page===1||downloadPage||page>=5&&page<=7||page===0&&!!q)&&<button aria-pressed={direct} onClick={()=>setDirect(!direct)}><Download size={14}/>Direct install only</button>}{page===1&&<button aria-pressed={!direct} onClick={()=>setDirect(false)}>All repositories</button>}{(developer?["All","Libraries","Frameworks"]:platform?categories.filter(c=>c==="All"||source.some(a=>a[2]===c)):categories).map(c=><button key={c} aria-pressed={cat===c} onClick={()=>filter(c)}>{c}</button>)}</nav>:null}
  {home&&<>
+ {welcome&&<section className="welcome">
+ <div><strong>Browse, then confirm the package</strong>
+ <p>Press {shortcut} to search by app name, repository or package ID. Open a listing to review the GitHub project before installing. On the web, copy the WinGet, Homebrew or Flatpak command. Desktop builds ask for confirmation first.</p></div>
+ <button onClick={()=>{setWelcome(false);try{localStorage.setItem('gitstore.welcome','1')}catch{}}}>Got it</button>
+ </section>}
  {spotlight&&<>
  <section className="hero">
  <Chip app={spotlight}/>
@@ -155,7 +164,7 @@ function App(){
  </>}
  {!home&&visible.map(a=><div className="row" key={a[1]}>
  {(developer||!q)&&(page===1||downloadPage||platform)&&<em>{(developer||direct?visible:source).indexOf(a)+1}</em>}
- {mark(a)}<div className="name"><h4><a href={"https://github.com/"+a[1]} target="_blank" rel="noreferrer" title={'View '+a[0]} onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();show(a)}}}>{a[0]}</a></h4><p>{downloadPage?"↓ "+downloads.count(a)+" downloads · "+a[1]:a[1]}{downloadPage?"":a[9]&&!platform?" · "+a[8]?.toLocaleString("en-US")+" star events"+(platform?"":" · "+a[10]):a[8]!=null?" · ★ "+a[8].toLocaleString("en-US"):""}</p></div>
+ {mark(a)}<div className="name"><h4><a href={"https://github.com/"+a[1]} target="_blank" rel="noreferrer" title={'View '+a[0]} onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();show(a)}}}>{a[0]}</a></h4><p>{downloadPage?"↓ "+downloads.count(a)+" downloads · "+a[1]:a[1]}{downloadPage?"":a[9]&&!platform&&a[8]!=null?" · "+a[8].toLocaleString("en-US")+" star events"+(platform?"":" · "+a[10]):a[8]!=null?" · ★ "+a[8].toLocaleString("en-US"):a[9]&&!platform&&a[10]?" · "+a[10]:""}</p></div>
  <span>{!q&&(page===3||page===4)?state[idOf(a)].filter(Boolean).join(' → '):a[2]}</span>{page===3&&bridge?<div className="manage">{state[idOf(a)][1]&&action(a)}<button className="action remove" disabled={working||!ready} title={idOf(a)} aria-label={'Uninstall '+a[0]} onClick={()=>request('uninstall '+idOf(a))}>Uninstall</button></div>:action(a)}</div>)}
  {!home&&!visible.length&&<section className="empty">{!q&&(page===3||page===4)?(working?'Checking WinGet…':!ready?'Refresh the library to retry.':page===4?'No available updates for supported apps.':'No supported apps detected.'):<>No matching apps.<button onClick={()=>go(page)}>Clear filters</button></>}</section>}
  </article>}</main>
@@ -169,12 +178,13 @@ function App(){
  <p>Open GitStore on {selected.os}, select {details[0]} and confirm the package from {selected.source}. {selected.os==='Windows'?'Requires WinGet.':selected.os==='Mac'?'Requires Homebrew.':'Requires Flatpak and the Flathub remote.'}</p>
  <a href="https://github.com/harshpreeetsingh/Git-Store/releases/latest" target="_blank" rel="noreferrer">Get GitStore for {selected.os} ↗</a>
  <p>Or use this command in your terminal.</p><code>{selected.command}</code>
+ <p className="hint">{installHelp(selected.os)}</p>
  <button className="repoLink" onClick={async()=>{
   try{await navigator.clipboard.writeText(selected.command);setCopyStatus('Copied')}
   catch{setCopyStatus('Select and copy the command above')}
  }}>{copyStatus}</button></div>:
  <div className="primaryActions" onClick={e=>{if((e.target as Element).closest('button'))modal.current?.close()}}>{action(details,true)}</div>}
- </div>}</dialog>{message&&<div role="status"><div className="taskMessage">{message}{working&&library.stage&&<div className="transfer"><div>{library.stage}{library.percent!=null&&<b>{library.percent}%</b>}</div><progress aria-label={library.stage} max={100} value={library.percent??undefined}/></div>}</div>{!working&&<button aria-label="Dismiss" onClick={()=>setLibrary({...library,message:''})}><X size={16}/></button>}</div>}</>
+ </div>}</dialog>{message&&<div role="status"><div className="taskMessage">{message}{!working&&failureHint(message)&&<p className="hint">{failureHint(message)}</p>}{working&&library.stage&&<div className="transfer"><div>{library.stage}{library.percent!=null&&<b>{library.percent}%</b>}</div><progress aria-label={library.stage} max={100} value={library.percent??undefined}/></div>}</div>{!working&&<button aria-label="Dismiss" onClick={()=>setLibrary({...library,message:''})}><X size={16}/></button>}</div>}</>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
 

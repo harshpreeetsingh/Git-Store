@@ -41,7 +41,7 @@ export function Trending({query,actions}:{query:string,actions:(repo:string)=>Re
  const [saved,setSaved]=useState(''),[draft,setDraft]=useState('')
  const [shelf,update]=useState<Shelf>(()=>{
   try{const data=localStorage.getItem(storage);if(data)return JSON.parse(data)}catch{}
-  return {repos:[],devs:[],lists:['🔮 Future ideas','🚀 My stack','✨ Inspiration'].map(name=>({name,ids:[]}))}
+  return {repos:[],devs:[],lists:['Future ideas','My stack','Inspiration'].map(name=>({name,ids:[]}))}
  })
  const [error,setError]=useState(false)
  useEffect(()=>{try{localStorage.setItem(storage,JSON.stringify(shelf))}catch{setError(true)}},[shelf])
@@ -76,7 +76,12 @@ export function Trending({query,actions}:{query:string,actions:(repo:string)=>Re
   update({...shelf,lists,repos:shelf.repos.some(x=>x.id===r.id)?shelf.repos:[r,...shelf.repos]})
   setDraft('')
  }
- const matches=rows.map((r,i)=>({r,i})).filter(({r})=>[r.id,r.name,r.org,r.repo,r.description,r.language,...r.people.map(p=>p.user)].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+ const tokens=query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+ const matches=rows.map((r,i)=>({r,i})).filter(({r})=>{
+  if(!tokens.length)return true
+  const text=[r.id,r.name,r.org,r.repo,r.description,r.language,...r.people.map(p=>p.user)].join(' ').toLowerCase()
+  return tokens.every(token=>text.includes(token))
+ })
  return <article className="trend">
  <div className="trLinks">{['Explore','Topics','Trending','Collections','Events','Sponsors'].map(name=>name==='Trending'?<b key={name}>Trending</b>:<Link key={name} path={name==='Sponsors'?'sponsors/explore':name.toLowerCase()}>{name}</Link>)}</div>
  <h1>Trending</h1>

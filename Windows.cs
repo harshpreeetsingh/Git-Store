@@ -24,7 +24,7 @@ partial class GitStore:Form {
  [STAThread] static void Main(){if(OpenCurrent())return;Application.EnableVisualStyles(); Application.Run(new GitStore());}
  GitStore(){
  using(var reader=new StreamReader(typeof(GitStore).Assembly.GetManifestResourceStream("packages.json")))
- allowed=new HashSet<string>(json.Deserialize<Dictionary<string,string>>(reader.ReadToEnd()).Values);
+ allowed=new HashSet<string>(json.Deserialize<Dictionary<string,string>>(reader.ReadToEnd()).Values,StringComparer.OrdinalIgnoreCase);
  using(var reader=new StreamReader(typeof(GitStore).Assembly.GetManifestResourceStream("publishers.json")))
  publishers=json.Deserialize<Dictionary<string,string>>(reader.ReadToEnd());
  Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath); Text="GitStore 1.00.03";Width=1240;Height=850;StartPosition=FormStartPosition.CenterScreen;

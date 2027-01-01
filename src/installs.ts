@@ -6,10 +6,10 @@ import media from './media.json'
 import type {Entry} from './catalog'
 
 const windows=new Map(Object.entries(ids).map(([repo,id])=>[repo.toLowerCase(),id]))
-const casks=new Map(Object.entries(mac))
-const flatpaks=new Map(Object.entries(linux))
+const casks=new Map(Object.entries(mac).map(([repo,id])=>[repo.toLowerCase(),id]))
+const flatpaks=new Map(Object.entries(linux).map(([repo,id])=>[repo.toLowerCase(),id]))
 const byPublisher=new Map(Object.entries(publishers))
-const gallery=new Map(Object.entries(media))
+const gallery=new Map(Object.entries(media).map(([repo,data])=>[repo.toLowerCase(),data]))
 export const pictures=(app:Entry)=>gallery.get(app[1].toLowerCase())
 export const idOf=(app:Entry)=>windows.get(app[1].toLowerCase())||''
 export type Platform='Windows'|'Mac'|'Linux'|'Android'|'iOS'
