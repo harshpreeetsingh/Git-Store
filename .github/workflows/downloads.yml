@@ -5,7 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: installer-chart
+concurrency:
+  group: installer-chart
+  cancel-in-progress: false
 jobs:
   collect:
     runs-on: ubuntu-latest
